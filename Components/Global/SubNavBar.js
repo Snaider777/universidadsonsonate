@@ -1,24 +1,28 @@
-"use client";
+import { plataformas, SITIO_OFICIAL } from "@/lib/rutas";
 
-import Link from "next/link";
-
-export default function Navbar() {
+/** Barra superior con las plataformas de estudiantes y el aviso de que este no es el sitio oficial. */
+export default function SubNavBar() {
   return (
-    <nav className="z-20 flex flex-row bg-blue-900 text-white font-sans h-[4vh] w-full fixed items-center justify-end">
-      <ul className="flex flex-row space-x-4">
-        <li>
-          <Link href="https://sinapsis.usonsonate.edu.sv/login/index.php">Sinapsis</Link>
-        </li>
-        <li>
-          <Link href="https://hermes.usonsonate.edu.sv/login/index.php">Hermes</Link>
-        </li>
-        <li>
-          <Link href="https://login.microsoftonline.com/">Correo Institucional</Link>
-        </li>
-        <li>
-          <Link href="https://biblioteca.usonsonate.edu.sv/opac/loginform.php">Biblioteca</Link>
-        </li>
-      </ul>
-    </nav>
+    <section aria-label="Aviso y plataformas" className="sobre-marca bg-brand-deep text-sm text-onbrand">
+      <div className="caja flex flex-wrap items-center justify-between gap-x-6">
+        <p className="py-2 text-onbrand-muted">
+          Proyecto académico de estudiantes.{" "}
+          <a href={SITIO_OFICIAL} className="font-medium text-onbrand underline underline-offset-4">
+            Ir al sitio oficial
+          </a>
+        </p>
+        <nav aria-label="Plataformas para estudiantes" className="hidden md:block">
+          <ul className="flex gap-1">
+            {plataformas.map(([nombre, href]) => (
+              <li key={nombre}>
+                <a href={href} className="inline-flex min-h-9 items-center px-3 hover:underline hover:underline-offset-4">
+                  {nombre}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </section>
   );
 }

@@ -1,64 +1,59 @@
 import Link from "next/link";
-export default function Footer(){
-    return(
-        <footer className=" bg-[#1f3d7aaf] w-[100wh]">
-            <div className="flex flex-col items-center justify-center w-[100%]">
-                <div className="flex flex-col w-[100%] md:flex-row">
-                    <div className="flex flex-col justify-center items-center py-5 gap-5 md:w-[35%]">
-                        <img src= "/images/UsoLOGO.png" alt="UsoLOGO" className = "w-[200px]"/>
-                        <div className="flex flex-row gap-5 flex-wrap justify-center">
-                            <div>
-                                <p>TELEFONOS</p>
-                                <p>(+503) 2429 9500</p>
-                                <p>(+503) 2429 9525</p>
-                            </div>
-                            <div>
-                                <p>TELE FAX</p>
-                                <p>(+503) 2429 9503</p>
-                                <p>(+503) 2429 9526</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div className="flex flex-col justify-center items-center text-center py-5 gap-5 md:flex-row md:w-[65%] md:gap-x-28">
-                        <div className="flex flex-col w-[200px] gap-5">
-                            <Link href="" className="font-bold">Oferta Academica</Link>
-                            <Link href="" className="hidden md:inline text-blue-300">Facultad de Ciencias Juridicas</Link>
-                            <Link href="" className="hidden md:inline text-blue-300">Facultad de Ingenieria y Ciencias Naturales</Link>
-                            <Link href="" className="hidden md:inline text-blue-300">Escuela de Educación</Link>
-                            <Link href="" className="hidden md:inline text-blue-300">Maestrias</Link>
-                        </div>
-                        <div className="flex flex-col w-[200px] gap-5">
-                            <Link href="" className="font-bold">Recursos Academicos</Link>
-                            <Link href="" className="hidden md:inline text-blue-300">Calendario Academico</Link>
-                            <Link href="" className="hidden md:inline text-blue-300">Instructivo de matricula</Link>
-                            <Link href="" className="hidden md:inline text-blue-300">Reglamentos</Link>
-                            <Link href="" className="hidden md:inline text-blue-300">Aranceles Institucionales</Link>
-                        </div>
-                        <div className="flex flex-col w-[200px] gap-5">
-                            <Link href="" className="font-bold">Nuestra Universidad DDCIPS</Link>
-                            <Link href="" className="hidden md:inline text-blue-300">Misión y visisión</Link>
-                            <Link href="" className="hidden md:inline text-blue-300">Autoridades Académicas</Link>
-                            <Link href="" className="hidden md:inline text-blue-300">Historia</Link>
-                            <Link href="" className="hidden md:inline text-blue-300">Ubicación</Link>
-                        </div>
-                    </div>
-                </div>
-            <div className="w-[90%] h-[1px] bg-blue-300 m-3"></div>
-            <div className="flex flex-row justify-around w-[100%] items-center mb-3">
-                <p className="px-5 text-sm">© 2025 Universidad de Sonsonate. Todos los derechos reservados</p>
-                <div className="flex flex-row gap-2 px-5">
-                    <a href = "">
-                        <img src = "/images/TwitterLink.png" className="w-10"></img>
-                    </a>
-                    <a>
-                        <img src = "/images/Facebook.png" className="w-10"></img>
-                    </a>
-                    <a>
-                        <img src = "/images/Instagram.png" className="w-10"></img>
-                    </a>
-                </div>
+import { archivo, CATALOGO, menu, redes, SITIO_OFICIAL } from "@/lib/rutas";
+import Foto from "./Foto";
+
+export default function Footer() {
+  return (
+    <footer className="sobre-marca bg-brand-deep text-onbrand">
+      <div className="caja grid gap-12 py-16 lg:grid-cols-[1.1fr_2fr]">
+        <div>
+          <Foto nombre="logo-blanco" alt="Universidad de Sonsonate" sizes="200px" className="h-auto w-48" />
+          <address className="mt-6 max-w-xs not-italic text-onbrand-muted">
+            Calle Ing. Jesús Adalberto Díaz Pineda y Avenida Central Final, colonia 14 de Diciembre, Sonsonate, El Salvador
+          </address>
+          <p className="dato mt-4 text-lg">
+            <a href="tel:+50324299500" className="inline-flex min-h-11 items-center hover:underline">
+              (+503) 2429 9500
+            </a>
+          </p>
+        </div>
+        <nav aria-label="Mapa del sitio" className="grid gap-10 sm:grid-cols-3">
+          {menu.map((g) => (
+            <div key={g.id}>
+              <Link href={g.href} className="titulo inline-flex min-h-11 items-center text-lg hover:underline">
+                {g.nombre}
+              </Link>
+              <ul className="mt-1">
+                {g.items.map(([nombre, href]) => (
+                  <li key={href}>
+                    <Link href={href} className="inline-flex min-h-10 items-center py-1 leading-snug text-onbrand-muted hover:text-onbrand hover:underline">
+                      {nombre}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-            </div>
-        </footer>
-    )
+          ))}
+        </nav>
+      </div>
+      <div className="border-t border-white/15">
+        <div className="caja flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-5 text-sm text-onbrand-muted">
+          <p className="max-w-2xl">
+            Proyecto académico de estudiantes, sin relación oficial. Los datos vienen del{" "}
+            <a href={archivo(CATALOGO)} className="text-onbrand underline underline-offset-4">Catálogo Institucional 2025</a>. Confirma siempre en{" "}
+            <a href={SITIO_OFICIAL} className="text-onbrand underline underline-offset-4">usonsonate.edu.sv</a>.
+          </p>
+          <ul className="flex flex-wrap gap-x-5">
+            {redes.map(([nombre, href]) => (
+              <li key={nombre}>
+                <a href={href} className="inline-flex min-h-11 items-center hover:text-onbrand hover:underline">
+                  {nombre}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </footer>
+  );
 }

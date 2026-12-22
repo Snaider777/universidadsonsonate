@@ -1,0 +1,38 @@
+/*
+ * Todo el movimiento vive aquí y solo corre si la persona no pidió reducirlo.
+ * El contenido llega visible en el HTML. El script marca como "espera" lo que está debajo de la pantalla.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* Entrada de la portada. La foto nace dentro del escudo y crece hasta llenar la pantalla. */
+  .portada-foto { animation: abrir-escudo 1.5s cubic-bezier(0.7, 0, 0.2, 1) both; }
+  .portada-foto img { animation: acercar 2.2s var(--ease-out) both; }
+  .portada-texto > * { animation: subir 0.8s var(--ease-out) both; animation-delay: calc(0.55s + var(--i, 0) * 90ms); }
+
+  .entra { animation: subir 0.7s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 80ms); }
+  .entra-escudo { animation: escudo 0.9s var(--ease-out) both 0.1s; }
+
+  [data-reveal] { transition: opacity 0.7s var(--ease-out), transform 0.8s var(--ease-out); transition-delay: calc(var(--i, 0) * 70ms); }
+  [data-reveal="espera"] { opacity: 0; transform: translateY(28px); }
+  [data-reveal="espera"][data-tipo="escudo"] { transform: scale(0.82) rotate(-2deg); }
+  [data-reveal="espera"][data-tipo="lado"] { transform: translateX(-24px); }
+  [data-reveal="listo"] { transition: none; }
+
+  .mapa-capa { transition: transform 0.9s var(--ease-out); }
+  .mapa-lugar { transition: opacity 0.3s; }
+  .mapa-marca { transition: r 0.3s var(--ease-out); }
+
+  @supports (animation-timeline: view()) {
+    .deriva img { animation: deriva linear both; animation-timeline: view(); }
+  }
+
+  @keyframes abrir-escudo {
+    from { -webkit-mask: var(--escudo) 72% 42% / 34vmin 40vmin no-repeat; mask: var(--escudo) 72% 42% / 34vmin 40vmin no-repeat; }
+    to { -webkit-mask: var(--escudo) 50% 38% / 330vmax 386vmax no-repeat; mask: var(--escudo) 50% 38% / 330vmax 386vmax no-repeat; }
+  }
+  @keyframes acercar { from { transform: scale(1.14); } }
+  @keyframes subir { from { opacity: 0; transform: translateY(22px); } }
+  @keyframes escudo { from { opacity: 0; transform: scale(0.86); } }
+  @keyframes deriva { from { transform: translateY(-5%) scale(1.12); } to { transform: translateY(5%) scale(1.12); } }
+}

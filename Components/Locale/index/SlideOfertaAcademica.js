@@ -1,314 +1,95 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useRef, useState } from "react";
+import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
+import { ArrowRight } from "lucide-react";
+import { carrerasDe } from "@/data/carreras";
+import { facultades } from "@/data/facultades";
 
-// Datos de facultades
-const facultades = [
-  {
-    nombre: "Ingeniería en Sistemas",
-    descripcion:
-      "Forma parte del futuro tecnológico con nuestra carrera de Ingeniería en Sistemas.",
-    imagen: "/images/img-inicio-2.png",
-    categoria: "Facultad de Ingenieria y Ciencias Naturales",
-    href: "/oferta/ingenieria-sistemas",
-  },
-  {
-    nombre: "Ingeniería Electrica",
-    descripcion:
-      "Forma parte del futuro tecnológico con nuestra carrera de Ingeniería en Sistemas.",
-    imagen: "/images/img-inicio-2.png",
-    categoria: "Facultad de Ingenieria y Ciencias Naturales",
-    href: "/oferta/ingenieria-sistemas",
-  },
-  {
-    nombre: "Ingeniería en Agronegocios",
-    descripcion:
-      "Forma parte del futuro tecnológico con nuestra carrera de Ingeniería en Sistemas.",
-    imagen: "/images/img-inicio-2.png",
-    categoria: "Facultad de Ingenieria y Ciencias Naturales",
-    href: "/oferta/ingenieria-sistemas",
-  },
-  {
-    nombre: "Ingeniería Industrial",
-    descripcion:
-      "Forma parte del futuro tecnológico con nuestra carrera de Ingeniería en Sistemas.",
-    imagen: "/images/img-inicio-2.png",
-    categoria: "Facultad de Ingenieria y Ciencias Naturales",
-    href: "/oferta/ingenieria-sistemas",
-  },
-  {
-    nombre: "Licenciatura Administración de Empresas",
-    descripcion:
-      "Desarrolla tus habilidades en gestión y liderazgo empresarial.",
-    imagen: "/images/img-inicio-2.png",
-    categoria: "Facultad de economia y ciencia sociales",
-    href: "/oferta/administracion-empresas",
-  },
-  {
-    nombre: "Licenciatura en Contabilidad",
-    descripcion:
-      "Desarrolla tus habilidades en gestión y liderazgo empresarial.",
-    imagen: "/images/img-inicio-2.png",
-    categoria: "Facultad de economia y ciencia sociales",
-    href: "/oferta/administracion-empresas",
-  },
-  {
-    nombre: "Licenciatura en Psicologia",
-    descripcion:
-      "Desarrolla tus habilidades en gestión y liderazgo empresarial.",
-    imagen: "/images/img-inicio-2.png",
-    categoria: "Facultad de economia y ciencia sociales",
-    href: "/oferta/administracion-empresas",
-  },
-  {
-    nombre: "Licenciatura en Mercadeo",
-    descripcion:
-      "Desarrolla tus habilidades en gestión y liderazgo empresarial.",
-    imagen: "/images/img-inicio-2.png",
-    categoria: "Facultad de economia y ciencia sociales",
-    href: "/oferta/administracion-empresas",
-  },
-  {
-    nombre: "Licenciatura en Ciencias politicas",
-    descripcion:
-      "Contribuye a la justicia y al bienestar social estudiando Derecho.",
-    imagen: "/images/psicologia.webp",
-    categoria: "Facultad de Ciencias Juridicas",
-    href: "/oferta/derecho",
-  },
-  {
-    nombre: "Licenciatura en Matematica",
-    descripcion:
-      "Comprende el comportamiento humano y ayuda a los demás con Psicología.",
-    imagen: "/images/psicologia.webp",
-    categoria: "Escuela de Educacion",
-    href: "/oferta/psicologia",
-  },
-  {
-    nombre: "Licenciatura en Lenguaje y Literatura",
-    descripcion:
-      "Comprende el comportamiento humano y ayuda a los demás con Psicología.",
-    imagen: "/images/psicologia.webp",
-    categoria: "Escuela de Educacion",
-    href: "/oferta/psicologia",
-  },
-  {
-    nombre: "Licenciatura en Ciencias Naturales",
-    descripcion:
-      "Comprende el comportamiento humano y ayuda a los demás con Psicología.",
-    imagen: "/images/psicologia.webp",
-    categoria: "Escuela de Educacion",
-    href: "/oferta/psicologia",
-  },
-  {
-    nombre: "Licenciatura en Educación Física, Deportes y Recreación",
-    descripcion:
-      "Comprende el comportamiento humano y ayuda a los demás con Psicología.",
-    imagen: "/images/psicologia.webp",
-    categoria: "Escuela de Educacion",
-    href: "/oferta/psicologia",
-  },
-  {
-    nombre: "Maestría en Neuropsicología del Aprendizaje",
-    descripcion:
-      "Diseña y construye el futuro con nuestra carrera de Arquitectura.",
-    imagen: "/images/img-inicio-2.png",
-    categoria: "Maestrias",
-    href: "/oferta/arquitectura",
-  },
-  {
-    nombre: "Maestría en Atención Integral de la Primera Infancia",
-    descripcion:
-      "Diseña y construye el futuro con nuestra carrera de Arquitectura.",
-    imagen: "/images/img-inicio-2.png",
-    categoria: "Maestrias",
-    href: "/oferta/arquitectura",
-  },
-  {
-    nombre: "Maestría en Innovación Educativa",
-    descripcion:
-      "Diseña y construye el futuro con nuestra carrera de Arquitectura.",
-    imagen: "/images/img-inicio-2.png",
-    categoria: "Maestrias",
-    href: "/oferta/arquitectura",
-  },
-  {
-    nombre: "Maestría en Administración Financiera",
-    descripcion:
-      "Diseña y construye el futuro con nuestra carrera de Arquitectura.",
-    imagen: "/images/img-inicio-2.png",
-    categoria: "Maestrias",
-    href: "/oferta/arquitectura",
-  },
-  {
-    nombre: "Maestría en Gerencia de Proyectos",
-    descripcion:
-      "Diseña y construye el futuro con nuestra carrera de Arquitectura.",
-    imagen: "/images/img-inicio-2.png",
-    categoria: "Maestrias",
-    href: "/oferta/arquitectura",
-  },
-  {
-    nombre: "Técnico en Logística y Aduanas",
-    descripcion:
-      "Domina las finanzas y la gestión contable con nuestra carrera de Contabilidad.",
-    imagen: "/images/img-inicio-2.png",
-    categoria: "Tecnicos",
-    href: "/oferta/contabilidad",
-  },
-  {
-    nombre: "Técnico en Mantenimiento Informático",
-    descripcion:
-      "Domina las finanzas y la gestión contable con nuestra carrera de Contabilidad.",
-    imagen: "/images/img-inicio-2.png",
-    categoria: "Tecnicos",
-    href: "/oferta/contabilidad",
-  },
-  {
-    nombre: "Técnico Superior en Ciencia de Datos",
-    descripcion:
-      "Domina las finanzas y la gestión contable con nuestra carrera de Contabilidad.",
-    imagen: "/images/img-inicio-2.png",
-    categoria: "Tecnicos",
-    href: "/oferta/contabilidad",
-  },
-];
+const suave = [0.16, 1, 0.3, 1];
 
-// Categorías únicas para el filtro
-const topics = ["Todo", ...new Set(facultades.map((f) => f.categoria))];
-
-/* 
-  Función para dividir un arreglo en grupos de tamaño chunkSize.
-*/
-function chunkArray(array, chunkSize) {
-  const result = [];
-  for (let i = 0; i < array.length; i += chunkSize) {
-    result.push(array.slice(i, i + chunkSize));
-  }
-  return result;
-}
-
-/* 
-  Componente que muestra un contenedor de 5 imágenes:
-  - La primera se muestra en grande (con tamaño ajustado).
-  - Las otras 4 se organizan en una cuadricula de 2 columnas.
-*/
-function OfferContainer({ items, containerIndex }) {
-  if (!items || items.length === 0) return null;
-  const isEven = containerIndex % 2 === 0;
-  const bigImage = (
-    <motion.a
-      href={items[0].href}
-      className="relative block rounded-lg overflow-hidden h-[300px] md:w-1/2"
-      whileHover={{ scale: 1.02 }}
-      transition={{ duration: 0.3 }}
-    >
-      <img
-        src={items[0].imagen}
-        alt={items[0].nombre}
-        className="w-full h-full object-cover"
-      />
-      <div className="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-end p-4">
-        <h3 className="text-xl font-bold text-white">{items[0].nombre}</h3>
-        <p className="text-sm text-gray-200">{items[0].descripcion}</p>
-      </div>
-    </motion.a>
-  );
-  const smallImages = (
-    <div className="grid grid-cols-2 gap-4 md:w-1/2">
-      {items.slice(1).map((item, idx) => (
-        <motion.a
-          key={item.nombre + idx}
-          href={item.href}
-          className="relative block rounded-lg overflow-hidden h-[140px]"
-          whileHover={{ scale: 1.02 }}
-          transition={{ duration: 0.3 }}
-        >
-          <img
-            src={item.imagen}
-            alt={item.nombre}
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-black bg-opacity-40 flex flex-col justify-end p-2">
-            <h3 className="text-sm font-bold text-white">{item.nombre}</h3>
-            <p className="text-xs text-gray-200">{item.descripcion}</p>
-          </div>
-        </motion.a>
-      ))}
-    </div>
-  );
-
-  return (
-    <motion.div
-      className="mb-8"
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
-      transition={{ duration: 0.5 }}
-    >
-      <div className="flex flex-col md:flex-row gap-4">
-        {isEven ? (
-          <>
-            {bigImage}
-            {smallImages}
-          </>
-        ) : (
-          <>
-            {smallImages}
-            {bigImage}
-          </>
-        )}
-      </div>
-    </motion.div>
-  );
-}
-
+/** Pestañas por facultad. Flechas para moverse, como en cualquier lista de pestañas. */
 export default function SlideOfertaAcademica() {
-  const [selectedTopic, setSelectedTopic] = useState("Todo");
-  const [filteredItems, setFilteredItems] = useState([]);
+  const [activa, setActiva] = useState(0);
+  const botones = useRef([]);
+  const f = facultades[activa];
+  const lista = carrerasDe(f.id);
 
-  useEffect(() => {
-    let items =
-      selectedTopic === "Todo"
-        ? [...facultades].sort(() => Math.random() - 0.5)
-        : facultades.filter((f) => f.categoria === selectedTopic);
-    setFilteredItems(items);
-  }, [selectedTopic]);
-
-  //aca se divide el arreglo en 5 ooo
-  const chunkedItems = chunkArray(filteredItems, 5);
+  function teclas(e) {
+    const pasos = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+    let i = null;
+    if (e.key in pasos) i = (activa + pasos[e.key] + facultades.length) % facultades.length;
+    if (e.key === "Home") i = 0;
+    if (e.key === "End") i = facultades.length - 1;
+    if (i === null) return;
+    e.preventDefault();
+    setActiva(i);
+    botones.current[i]?.focus();
+  }
 
   return (
-    <section className="py-12 bg-[#1f3d7a]">
-      <div className="max-w-7xl mx-auto px-4 text-white">
-        <h2 className="text-3xl font-bold text-center mb-8">Oferta Académica</h2>
-        {/* Filtro */}
-        <div className="flex items-center justify-center gap-4 mb-8">
-          <select
-            className="px-4 py-2 bg-white text-gray-900 rounded-full"
-            value={selectedTopic}
-            onChange={(e) => setSelectedTopic(e.target.value)}
-          >
-            {topics.map((t) => (
-              <option key={t} value={t}>
-                {t}
-              </option>
-            ))}
-          </select>
-          <button
-            onClick={() => setSelectedTopic("Todo")}
-            className="px-4 py-2 border border-white rounded-full hover:bg-white hover:text-gray-900 transition"
-          >
-            Limpiar Filtro
-          </button>
+    <section aria-labelledby="titulo-oferta" className="bg-[var(--blue-50)] py-20 sm:py-28">
+      <div className="caja">
+        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+          <h2 id="titulo-oferta" data-reveal="" className="titular max-w-2xl text-[clamp(2rem,4.6vw,3.5rem)]">
+            Encuentra tu carrera por facultad
+          </h2>
+          <Link href="/ofertaAcademica" className="btn btn-borde">
+            Ver y comparar las 17
+          </Link>
         </div>
 
-        <AnimatePresence exitBeforeEnter>
-          {chunkedItems.map((group, index) => (
-            <OfferContainer key={index} items={group} containerIndex={index} />
-          ))}
-        </AnimatePresence>
+        <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_1.25fr] lg:gap-14">
+          <div role="tablist" aria-label="Facultades" aria-orientation="vertical" onKeyDown={teclas} className="border-t border-[var(--blue-200)]">
+            {facultades.map((x, i) => (
+              <button
+                key={x.id}
+                ref={(el) => {
+                  botones.current[i] = el;
+                }}
+                id={`pestana-${x.id}`}
+                role="tab"
+                type="button"
+                aria-selected={i === activa}
+                aria-controls="panel-facultad"
+                tabIndex={i === activa ? 0 : -1}
+                onClick={() => setActiva(i)}
+                className="group relative flex w-full items-baseline justify-between gap-4 border-b border-[var(--blue-200)] py-4 pr-2 text-left transition-[color,padding] duration-300 ease-suave aria-selected:pl-5 aria-selected:text-azul"
+              >
+                {i === activa && <motion.span layoutId="marca-facultad" transition={{ duration: 0.45, ease: suave }} className="absolute inset-y-2 left-0 w-1.5 rounded-full bg-verde" />}
+                <span className="titulo text-xl sm:text-2xl">{x.nombre}</span>
+                <span className="dato whitespace-nowrap text-muted">
+                  {carrerasDe(x.id).length} {carrerasDe(x.id).length === 1 ? "carrera" : "carreras"}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <div id="panel-facultad" role="tabpanel" aria-labelledby={`pestana-${f.id}`} className="sobre-marca min-h-[31rem] overflow-hidden rounded-grande bg-brand p-7 text-onbrand sm:p-10">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div key={f.id} initial={{ opacity: 0, x: 24 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16, transition: { duration: 0.14 } }} transition={{ duration: 0.4, ease: suave }}>
+                <p className="max-w-xl text-lg text-onbrand-muted">{f.resumen}</p>
+                <ul className="mt-6">
+                  {lista.map((c) => (
+                    <li key={c.slug} className="border-t border-white/15 last:border-b">
+                      <Link href={`/ofertaAcademica/carrera/${c.slug}`} className="group/c flex min-h-14 items-center justify-between gap-5 py-2.5">
+                        <span className="titulo text-lg leading-snug transition-transform duration-300 ease-suave group-hover/c:translate-x-1.5">{c.nombre}</span>
+                        <span className="dato flex shrink-0 items-center gap-3 text-onbrand-muted">
+                          {c.anios} años
+                          <ArrowRight aria-hidden="true" className="size-4 text-verde-vivo" />
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link href={`/ofertaAcademica/${f.id}`} className="btn btn-linea mt-7">
+                  Más sobre {f.nombre}
+                </Link>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
       </div>
     </section>
   );

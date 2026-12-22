@@ -1,107 +1,52 @@
-"use client";
+import Link from "next/link";
+import { ArrowRight, CalendarDays, Calculator, MapPinned } from "lucide-react";
+import Foto from "@/Components/Global/Foto";
+import BuscadorCarreras from "./BuscadorCarreras";
 
-import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import SocialButtons from "./SocialButtons"; // Importa el componente de botones sociales
-import { useRef } from "react";
-const videos = [
-    {
-        src: "/videos/video1.mp4",
-        Titulo: "Transforma tu futuro",
-        Subtitulo: "Descubre nuestra oferta académica y conviértete en el profesional que el mundo necesita.",
-        boton: "Ver carreras",
-        redirectUrl: "/oferta",
-    },
-    {
-        src: "/videos/fut.mp4",
-        Titulo: "Innovación en Educación",
-        Subtitulo:"Nuestro compromiso es brindarte una formación actualizada y de calidad.",
-        boton: "Descubrir",
-        redirectUrl: "/oferta/innovacion",
-    },
-    {
-        src: "/videos/twd.mp4",
-        Titulo: "Calidad y Excelencia",
-        Subtitulo:"Apostamos por la excelencia y por tu crecimiento profesional.",
-        boton: "Explorar",
-        redirectUrl: "/oferta/calidad",
-    },
+const accesos = [
+  ["Calcula cuánto cuesta", "Matrícula, cuotas y laboratorios", "/admision/arancelesInstitucionales", Calculator],
+  ["Revisa las fechas", "Inscripción, exámenes y pagos", "/admision/calendarioAcademico", CalendarDays],
+  ["Recorre el campus", "Plano interactivo de cada edificio", "/nuestraInstitucion/tourUSO", MapPinned],
 ];
 
-// Hook para manejar el avance automático al terminar el video
-
 export default function Hero() {
-    const [currentIndex, setCurrentIndex] = useState(0);
-
-    const handleNext = () => {
-        setCurrentIndex((prev) => (prev + 1) % videos.length);
-    };
-
-    const handlePrev = () => {
-        setCurrentIndex((prev) => (prev - 1 + videos.length) % videos.length);
-    };
-
-    return (
-        <section className="relative h-[100vh] w-full overflow-hidden">
-        <AnimatePresence exitBeforeEnter>
-            <motion.div
-            key={currentIndex}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.8 }}
-            className="absolute inset-0"
-            >
-            <video
-                src={videos[currentIndex].src}
-                autoPlay
-                loop
-                muted
-                className="w-full h-full object-cover"
-            />
-            {/* Capa oscura para mayor contraste */}
-            <div className="absolute inset-0 bg-black bg-opacity-30"></div>
-            {/* Tarjeta flotante: alternativa al texto centrado */}
-            <motion.div
-                initial={{ opacity: 0, x: -50, y: 50 }}
-                animate={{ opacity: 1, x: 0, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-                className="absolute bottom-10 left-10 bg-black bg-opacity-70 backdrop-blur-sm px-6 py-4 rounded-md max-w-md"
-            >
-                <h2 className="text-white text-3xl md:text-4xl font-bold mb-2">
-                {videos[currentIndex].Titulo}
-                </h2>
-                <p className="text-white text-sm md:text-lg mb-4">
-                {videos[currentIndex].Subtitulo}
-                </p>
-                <a
-                href={videos[currentIndex].redirectUrl}
-                className="inline-block px-5 py-2 bg-blue-500 text-white rounded-full shadow-lg hover:bg-blue-600 transition"
-                >
-                {videos[currentIndex].boton}
-                </a>
-            </motion.div>
-            </motion.div>
-        </AnimatePresence>
-
-        {/* Comentado para evitar conflictos visuales con los botones de navegación */}
-        <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex gap-3 z-20">
-            {videos.map((_, idx) => (
-                <button
-                    key={idx}
-                    onClick={() => setCurrentIndex(idx)}
-                    aria-label={`Ir al slide ${idx + 1}`}
-                    className={`w-3 h-3 rounded-full transition-all duration-300 border-2 ${
-                        idx === currentIndex
-                            ? "bg-blue-500 border-blue-500 scale-125"
-                            : "bg-white bg-opacity-60 border-white hover:bg-blue-400"
-                    }`}
-                    style={{ outline: "none" }}
-                />
-            ))}
+  return (
+    <section aria-labelledby="titulo-inicio" className="bg-brand-deep">
+      <div className="sobre-marca relative isolate overflow-hidden text-onbrand">
+        <div className="portada-foto absolute inset-0 -z-10">
+          <Foto nombre="aerea" alt="" prioridad className="size-full object-cover object-[60%_50%]" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[var(--blue-950)] via-[rgb(10_28_56/0.72)] to-[rgb(10_28_56/0.25)] lg:bg-gradient-to-r lg:from-[rgb(10_28_56/0.94)] lg:via-[rgb(10_28_56/0.66)] lg:to-transparent" />
         </div>
-        <SocialButtons/>
-
-        </section>
-    );
+        <div className="caja flex min-h-[min(42rem,calc(100svh-7rem))] flex-col justify-end pb-14 pt-40 lg:justify-center lg:py-24">
+          <div className="portada-texto max-w-3xl">
+            <h1 id="titulo-inicio" className="titular text-[clamp(2.6rem,7.6vw,5.75rem)]">
+              Tu carrera empieza en Sonsonate
+            </h1>
+            <p className="mt-5 max-w-xl text-lg text-onbrand-muted sm:text-xl" style={{ "--i": 1 }}>
+              17 carreras, campus propio y cuotas de $60 al mes, según el Catálogo Institucional 2025.
+            </p>
+            <div className="mt-9" style={{ "--i": 2 }}>
+              <BuscadorCarreras />
+            </div>
+          </div>
+        </div>
+      </div>
+      <nav aria-label="Accesos rápidos" className="sobre-marca caja text-onbrand">
+        <ul className="grid divide-y divide-white/15 md:grid-cols-3 md:divide-x md:divide-y-0">
+          {accesos.map(([titulo, texto, href, Icono]) => (
+            <li key={href}>
+              <Link href={href} className="group flex min-h-24 items-center gap-4 py-5 md:px-7 md:group-first:pl-0">
+                <Icono aria-hidden="true" className="size-7 shrink-0 text-verde-vivo" strokeWidth={1.75} />
+                <span className="flex-1">
+                  <span className="titulo block text-lg">{titulo}</span>
+                  <span className="text-onbrand-muted">{texto}</span>
+                </span>
+                <ArrowRight aria-hidden="true" className="size-5 transition-transform duration-300 ease-suave group-hover:translate-x-1.5" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </section>
+  );
 }

@@ -1,21 +1,192 @@
+@import "./tokens.css";
+@import "./movimiento.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--surface);
+    color: var(--text);
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: var(--radius-s);
+  }
+  .sobre-marca :focus-visible {
+    outline-color: var(--green-400);
+  }
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--blue-200);
+    color: var(--blue-950);
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .caja {
+    @apply mx-auto w-full max-w-[78rem] px-5 sm:px-8;
+  }
+  /* Títulos anchos y datos angostos, igual que en el logo de la USO. */
+  .titular {
+    font-stretch: var(--width-wide);
+    font-weight: 760;
+    line-height: 1.04;
+    letter-spacing: -0.022em;
+  }
+  .titulo {
+    font-stretch: 108%;
+    font-weight: 680;
+    line-height: 1.2;
+    letter-spacing: -0.012em;
+  }
+  .dato {
+    font-stretch: var(--width-data);
+    font-variant-numeric: tabular-nums;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-5 font-semibold transition-colors duration-200;
+    min-height: var(--button-height);
+    border-radius: var(--button-radius);
+  }
+  .btn-principal {
+    background: var(--button-bg);
+    color: var(--button-text);
+  }
+  .btn-principal:hover {
+    background: var(--button-bg-hover);
+  }
+  .btn-borde {
+    border: 1px solid var(--line-strong);
+    color: var(--text);
+    background: var(--surface);
+  }
+  .btn-borde:hover {
+    border-color: var(--action);
+    color: var(--action);
+    background: var(--action-soft);
+  }
+  .btn-claro {
+    background: var(--white);
+    color: var(--blue-800);
+  }
+  .btn-claro:hover {
+    background: var(--blue-100);
+  }
+  .btn-linea {
+    border: 1px solid var(--blue-300);
+    color: var(--white);
+  }
+  .btn-linea:hover {
+    background: var(--blue-900);
+    border-color: var(--white);
+  }
+  .campo {
+    @apply w-full px-4;
+    min-height: 3rem;
+    background: var(--field-bg);
+    border: 1px solid var(--field-line);
+    border-radius: var(--field-radius);
+    color: var(--text);
+  }
+  .campo::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+  }
+  .enlace {
+    @apply font-semibold text-azul underline decoration-2 underline-offset-4 transition-colors;
+    text-decoration-color: var(--blue-300);
+  }
+  .enlace:hover {
+    text-decoration-color: currentColor;
+  }
+  .escudo {
+    -webkit-mask: var(--escudo) center / 100% 100% no-repeat;
+    mask: var(--escudo) center / 100% 100% no-repeat;
+  }
+  .ficha {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-inline: 1rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-m);
+    font-weight: 560;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .ficha:hover {
+    border-color: var(--action);
+    color: var(--action);
+  }
+  .ficha[aria-pressed="true"],
+  .ficha:has(input:checked) {
+    background: var(--action);
+    border-color: var(--action);
+    color: var(--white);
+  }
+  .ficha:has(input:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+  }
+
+  /* Calendario */
+  .dia {
+    @apply relative flex h-10 w-full items-center justify-center text-[0.9375rem];
+    font-variant-numeric: tabular-nums;
+  }
+  .ev-ordinaria { background: var(--ev-ordinaria-bg); color: var(--ev-ordinaria-text); font-weight: 650; }
+  .ev-extraordinaria { background: var(--ev-extraordinaria-bg); color: var(--ev-extraordinaria-text); }
+  .ev-inicio { background: var(--ev-inicio-bg); color: var(--ev-inicio-text); font-weight: 700; border-radius: 999px; }
+  .ev-examen { background: var(--ev-examen-bg); color: var(--ev-examen-text); font-weight: 650; }
+  .ev-reposicion { background: var(--ev-reposicion-bg); color: var(--ev-reposicion-text); font-weight: 650; }
+  .ev-asueto {
+    color: var(--ev-asueto-text);
+    background: repeating-linear-gradient(135deg, var(--ev-asueto-bg) 0 5px, var(--gray-200) 5px 7px);
+  }
+  .ev-limite { box-shadow: inset 0 0 0 2px var(--red-500); font-weight: 700; border-radius: 999px; }
+  .ev-pago { box-shadow: inset 0 -4px 0 var(--blue-600); font-weight: 650; }
+
+  /* En el teléfono el plano se ve pequeño, así que los números crecen. */
+  @media (max-width: 640px) {
+    .mapa-numero { transform: scale(1.65); }
+  }
+
+  /* Tablas de datos */
+  .tabla { @apply w-full text-left; border-collapse: collapse; }
+  .tabla th, .tabla td { @apply py-3 pr-4 align-baseline; border-bottom: 1px solid var(--line); }
+}
+
+:root {
+  --escudo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 117' preserveAspectRatio='none'%3E%3Cpath d='M50 0C34 0 16 4 2 12 0 40 4 64 16 84c9 15 21 26 34 33 13-7 25-18 34-33 12-20 16-44 14-72C84 4 66 0 50 0Z'/%3E%3C/svg%3E");
+}
+
+@media (forced-colors: active) {
+  .ev-ordinaria, .ev-extraordinaria, .ev-inicio, .ev-examen, .ev-reposicion, .ev-asueto, .ev-limite, .ev-pago { outline: 1px solid CanvasText; }
+}
+@media print {
+  header, footer, .no-imprimir { display: none !important; }
 }

@@ -1,0 +1,82 @@
+/** Calendario académico 2025, página 18 del catálogo. Las fechas de pago salen de las páginas 16 y 17. */
+export const ANIO = 2025;
+
+export const tipos = {
+  ordinaria: { nombre: "Inscripción ordinaria", clase: "ev-ordinaria" },
+  extraordinaria: { nombre: "Inscripción extraordinaria", clase: "ev-extraordinaria" },
+  inicio: { nombre: "Inicio de clases", clase: "ev-inicio" },
+  examen: { nombre: "Exámenes", clase: "ev-examen" },
+  reposicion: { nombre: "Exámenes de reposición", clase: "ev-reposicion" },
+  limite: { nombre: "Fechas límite", clase: "ev-limite" },
+  pago: { nombre: "Pago de cuotas", clase: "ev-pago" },
+  asueto: { nombre: "Asueto", clase: "ev-asueto" },
+};
+
+/** [tipo, desde, hasta, título]. Las fechas van como MM-DD. */
+const lista = [
+  ["asueto", "01-01", "01-04", "Asueto de inicio de año"],
+  ["ordinaria", "01-13", "01-18", "Semana de inscripción ordinaria, ciclo 01"],
+  ["pago", "01-19", "01-19", "Matrícula, laboratorios y cuota 1"],
+  ["inicio", "01-20", "01-20", "Inicio de clases del ciclo 01"],
+  ["extraordinaria", "01-20", "02-08", "Inscripción extraordinaria, ciclo 01"],
+  ["limite", "02-08", "02-08", "Último día para cambios de grupo"],
+  ["pago", "02-20", "02-20", "Cuota 2"],
+  ["limite", "03-01", "03-01", "Último día para agregar materias"],
+  ["pago", "03-03", "03-03", "Cuota 3"],
+  ["examen", "03-03", "03-08", "Primeros parciales"],
+  ["limite", "03-22", "03-22", "Último día para retirar materias"],
+  ["pago", "04-03", "04-03", "Cuota 4"],
+  ["asueto", "04-14", "04-19", "Vacación de Semana Santa"],
+  ["examen", "04-28", "04-30", "Segundos parciales"],
+  ["asueto", "05-01", "05-01", "Día del Trabajo"],
+  ["examen", "05-02", "05-03", "Segundos parciales"],
+  ["pago", "05-03", "05-03", "Cuota 5"],
+  ["reposicion", "05-04", "05-04", "Reposición del examen del 1 de mayo"],
+  ["asueto", "05-10", "05-10", "Día de la Madre"],
+  ["pago", "06-03", "06-03", "Cuota 6"],
+  ["examen", "06-09", "06-14", "Exámenes finales del ciclo 01"],
+  ["asueto", "06-17", "06-17", "Día del Padre"],
+  ["reposicion", "06-23", "06-28", "Exámenes de reposición del ciclo 01"],
+  ["ordinaria", "07-07", "07-12", "Semana de inscripción ordinaria, ciclo 02"],
+  ["pago", "07-13", "07-13", "Matrícula, laboratorios y cuota 1"],
+  ["inicio", "07-14", "07-14", "Inicio de clases del ciclo 02"],
+  ["extraordinaria", "07-14", "07-23", "Inscripción extraordinaria, ciclo 02"],
+  ["extraordinaria", "07-28", "07-30", "Inscripción extraordinaria, ciclo 02"],
+  ["asueto", "07-31", "08-02", "Vacación de agosto"],
+  ["asueto", "08-04", "08-06", "Vacación de agosto"],
+  ["extraordinaria", "08-07", "08-09", "Inscripción extraordinaria, ciclo 02"],
+  ["limite", "08-09", "08-09", "Último día para cambios de grupo"],
+  ["pago", "08-20", "08-20", "Cuota 2"],
+  ["limite", "08-30", "08-30", "Último día para agregar materias"],
+  ["examen", "09-01", "09-06", "Primeros parciales"],
+  ["pago", "09-03", "09-03", "Cuota 3"],
+  ["asueto", "09-15", "09-15", "Día de la Independencia"],
+  ["limite", "09-20", "09-20", "Último día para retirar materias"],
+  ["pago", "10-03", "10-03", "Cuota 4"],
+  ["examen", "10-20", "10-25", "Segundos parciales"],
+  ["pago", "11-03", "11-03", "Cuota 5"],
+  ["pago", "12-01", "12-01", "Cuota 6"],
+  ["examen", "12-02", "12-06", "Exámenes finales del ciclo 02"],
+  ["examen", "12-08", "12-08", "Exámenes finales del ciclo 02"],
+  ["reposicion", "12-12", "12-13", "Exámenes de reposición del ciclo 02"],
+  ["reposicion", "12-15", "12-18", "Exámenes de reposición del ciclo 02"],
+  ["asueto", "12-20", "12-20", "Asueto"],
+  ["asueto", "12-22", "12-31", "Vacación de fin de año"],
+];
+
+export const eventos = lista.map(([tipo, desde, hasta, titulo], i) => ({
+  id: `e${i}`,
+  tipo,
+  titulo,
+  desde: `${ANIO}-${desde}`,
+  hasta: `${ANIO}-${hasta}`,
+  ciclo: desde < "07" ? 1 : 2,
+}));
+
+export const ordenInscripcion = [
+  ["Día 1", "Escuela de Educación"],
+  ["Día 2", "Economía y Ciencias Sociales"],
+  ["Días 3 y 4", "Ingeniería y Ciencias Naturales"],
+  ["Día 5", "Ciencias Jurídicas"],
+  ["Día 6", "Maestrías"],
+];

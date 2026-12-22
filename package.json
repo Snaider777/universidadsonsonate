@@ -1,30 +1,30 @@
 {
   "name": "universidadsonsonate",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "export": "node scripts/exportar.mjs",
+    "lint": "eslint .",
+    "test": "node --test",
+    "imagenes": "node scripts/imagenes.mjs"
   },
   "dependencies": {
-    "@heroicons/react": "^1.0.6",
-    "framer-motion": "^12.4.7",
-    "keen-slider": "^6.8.6",
-    "lucide-react": "^0.511.0",
-    "next": "^15.1.7",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "react-icons": "^5.5.0",
-    "react-intersection-observer": "^9.15.1",
-    "react-modal": "^3.16.3",
-    "react-slick": "^0.30.3",
-    "slick-carousel": "^1.8.1",
-    "smooth-scrollbar": "^8.8.4"
+    "@fontsource-variable/encode-sans": "^5.3.1",
+    "framer-motion": "^12.23.0",
+    "lucide-react": "^0.555.0",
+    "next": "^15.5.31",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
   },
   "devDependencies": {
-    "postcss": "^8",
-    "tailwindcss": "^3.4.1"
+    "@eslint/eslintrc": "^3.3.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "^15.5.31",
+    "postcss": "^8.5.0",
+    "sharp": "^0.34.4",
+    "tailwindcss": "^3.4.17"
   }
 }

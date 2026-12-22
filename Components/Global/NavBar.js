@@ -1,326 +1,150 @@
 "use client";
 
-import React from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from 'next/image'; // importar el componente Image de Next.js
+import { usePathname } from "next/navigation";
+import { ChevronDown, Menu, X } from "lucide-react";
+import { menu, plataformas } from "@/lib/rutas";
+import Foto from "./Foto";
+
+const limpia = (r) => r.replace(/\/$/, "") || "/";
+
+function Grupo({ grupo, abierto, abrir, cerrar, ruta }) {
+  const activo = ruta.startsWith(grupo.href);
+  const boton = useRef(null);
+  return (
+    <li
+      className="relative"
+      onPointerEnter={(e) => e.pointerType === "mouse" && abrir()}
+      onPointerLeave={(e) => e.pointerType === "mouse" && cerrar()}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && cerrar()}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && abierto) {
+          cerrar();
+          boton.current?.focus();
+        }
+      }}
+    >
+      <button
+        ref={boton}
+        type="button"
+        aria-expanded={abierto}
+        aria-controls={`menu-${grupo.id}`}
+        onClick={() => (abierto ? cerrar() : abrir())}
+        className={`inline-flex min-h-11 items-center gap-1.5 rounded-medio px-3.5 font-medium transition-colors hover:bg-action-soft hover:text-azul ${activo ? "text-azul" : ""}`}
+      >
+        {grupo.nombre}
+        <ChevronDown aria-hidden="true" className={`size-4 transition-transform duration-200 ${abierto ? "rotate-180" : ""}`} />
+      </button>
+      <div id={`menu-${grupo.id}`} hidden={!abierto} className="absolute right-0 top-full z-50 w-80 pt-2">
+        <ul className="entra rounded-grande border border-line bg-surface p-2 shadow-[0_18px_40px_-18px_rgb(10_28_56/0.35)]">
+          {[[grupo.todo, grupo.href], ...grupo.items].map(([nombre, href], i) => (
+            <li key={href}>
+              <Link
+                href={href}
+                onClick={cerrar}
+                aria-current={ruta === href ? "page" : undefined}
+                className={`flex min-h-11 items-center rounded-medio px-3 py-2 leading-snug transition-colors hover:bg-action-soft hover:text-azul aria-[current=page]:bg-action-soft aria-[current=page]:text-azul ${i === 0 ? "font-semibold" : ""}`}
+              >
+                {nombre}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </li>
+  );
+}
+
 export default function Navbar() {
-  const [scrolled, setScrolled] = React.useState(false);
-  const [navOpen, setNavOpen] = React.useState(false);
-  const [open, setOpen] = React.useState(null);
+  const ruta = limpia(usePathname());
+  const [abierto, setAbierto] = useState(null);
+  const dialogo = useRef(null);
+  const reloj = useRef(0);
 
-  const Menu = (menuId) => {
-    setOpen(open === menuId ? null : menuId);
+  useEffect(() => {
+    dialogo.current?.close();
+  }, [ruta]);
+
+  const abrir = (id) => {
+    clearTimeout(reloj.current);
+    setAbierto(id);
   };
-  const navBar = () => {
-    setNavOpen(!navOpen);
+  const cerrar = (id, espera = 0) => {
+    clearTimeout(reloj.current);
+    reloj.current = setTimeout(() => setAbierto((a) => (a === id ? null : a)), espera);
   };
-
-  React.useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
 
   return (
-    <nav
-      className={`fixed w-full z-50 h-[10vh] top-[4vh] flex items-center justify-between font-semibold font-sans text-white transition-colors duration-300 ${
-        scrolled
-          ? "bg-white text-white shadow-md" // Fondo azul y texto blanco al hacer scroll
-          : "bg-gradient-to-b from-[#0307096b] to-[#9f9f9f00]" // Clases para cuando está en la parte superior
-      }`}
-    >
-      {/*Logo de la universidad (Izquierda de la navbar)*/}
-      <Link href="/" className="px-3">
-        {scrolled ? (
-          <Image
-            src="/images/UsoLOGO.png" // Direccion a la imagen del logo
-            alt="Uso LOGO"
-            width={128} // ajustar según sea necesario
-            height={40}  // ajustar según sea necesario
-            className="transition-opacity duration-300"
-          />
-        ) : (
-          <Image
-            src="/images/LogoWhite.png"   // Direccion a la imagen del logo
-            alt="Logo White"
-            width={128} // ajustar según sea necesario
-            height={40}  //ajustar según sea necesario
-            className="transition-opacity duration-300"
-          />
-        )}
-      </Link>
+    <header className="sticky top-0 z-40 border-b border-line bg-surface">
+      <div className="caja flex h-[4.5rem] items-center justify-between gap-6">
+        <Link href="/" aria-label="Universidad de Sonsonate, inicio" className="shrink-0 rounded-medio">
+          <Foto nombre="logo-color" alt="" prioridad sizes="132px" className="h-12 w-auto" />
+        </Link>
+        <nav aria-label="Principal" className="hidden lg:block">
+          <ul className="flex items-center gap-1">
+            {menu.map((g) => (
+              <Grupo key={g.id} grupo={g} ruta={ruta} abierto={abierto === g.id} abrir={() => abrir(g.id)} cerrar={() => cerrar(g.id, 90)} />
+            ))}
+            <li className="ml-3">
+              <Link href="/admision/instructivoMatricula" className="btn btn-principal">
+                Quiero estudiar aquí
+              </Link>
+            </li>
+          </ul>
+        </nav>
+        <button type="button" onClick={() => dialogo.current?.showModal()} className="inline-flex min-h-11 items-center gap-2 rounded-medio px-3 font-semibold lg:hidden">
+          <Menu aria-hidden="true" className="size-5" />
+          Menú
+        </button>
+      </div>
 
-      {/*Menu de hamburguesa (Oculta en vista de PC)*/}
-      <button onClick={() => navBar()} className="px-4 flex flex-col gap-2 md:hidden">
-        <div
-          className={`${
-            navOpen
-              ? "transition-all duration-200 rotate-45 translate-y-[9.5px]"
-              : "transition-all duration-200"
-          } h-[2px] w-[30px] ${scrolled ? 'bg-black' : 'bg-white'}`} // Mantengo el icono blanco
-        ></div>
-        <div
-          className={`${
-            navOpen ? "transition-all duration-200 opacity-0" : "transition-all duration-200"
-          } h-[2px] w-[30px] ${scrolled ? 'bg-black' : 'bg-white'}`} // Mantengo el icono blanco
-        ></div>
-        <div
-          className={`${
-            navOpen
-              ? "transition-all duration-200 -rotate-45 -translate-y-[9.5px]"
-              : "transition-all duration-200"
-          } h-[2px] w-[30px] ${scrolled ? 'bg-black' : 'bg-white'}`} // Mantengo el icono blanco
-        ></div>
-      </button>
-
-      {/*Inicio de la lista de opciones de la navbar*/}
-      <ul
-        className={`${
-          navOpen
-            ? "transition-all duration-300"
-            : "transition-all duration-300 translate-x-[-100%]"
-        } absolute flex flex-col h-[100vh] w-[70%] top-[0vh] ${
-          scrolled ? "bg-blue-700 text-white" : "bg-blue-700 text-white"
-        }
-        md:translate-x-[0] md:static md:flex-row md:h-auto md:w-auto md:gap-4 md:bg-transparent md:items-center`}
+      <dialog
+        ref={dialogo}
+        aria-label="Menú"
+        className="m-0 ml-auto h-dvh max-h-none w-full max-w-md bg-surface p-0 text-ink backdrop:bg-brand-deep/60"
+        onClick={(e) => e.target === dialogo.current && dialogo.current.close()}
       >
-        {/*Primera opcion*/}
-        <li className="flex flex-col">
-          {/*Boton que despliega el menu de opciones de admision (Oculto en vista de PC)*/}
-          <button
-            onClick={() => Menu(1)}
-            className={`py-10 px-8 flex flex-row justify-start items-center md:hidden ${
-              scrolled ? "hover:bg-blue-700" : "hover:bg-blue-700"
-            }`}
-          >
-            <img src="/images/Admisiones.png" alt="WhiteShield" className="w-7" />
-            <span className="px-4">Admisión</span>
-            <img src="/images/Arrow.png" alt="LogoWhite" className="absolute w-[15px] right-5 Flecha" />
-          </button>
-
-          {/*Contenedor que almacena el menu de opciones de admision, en vista de PC, se trabaja directamente con este contenedor*/}
-          <div
-            className={`${
-              open == 1
-                ? "transition-all duration-300"
-                : "transition-all duration-300 translate-x-[-100%]"
-            } z-20 absolute flex-col h-[100vh] w-[100%] top-[0vh] bg-white text-black
-            md:translate-x-[0] md:static  md:flex md:flex-col md:h-auto md:w-auto md:bg-transparent md:items-center group`}
-          >
-            {/*Boton que cierra el menu desplegable (Oculto en vista de PC)*/}
-            <div className="flex w-[100%] justify-end md:hidden">
-              <button onClick={() => Menu(0)} className=" w-[70px] h-[50px] flex m-1 justify-center items-center">
-                <div className="absolute w-[35px] h-[3px] bg-black rotate-45"></div>
-                <div className="absolute w-[35px] h-[3px] bg-black -rotate-45"></div>
-              </button>
-            </div>
-
-            {/*Link para la pagina de Admisiones*/}
-            <Link
-              href="/"
-              className={`py-10 px-3 text-center flex flex-row justify-center items-center md:py-2 ${
-                scrolled ? "md:text-black" : "md:text-white md:hover:bg-transparent"
-              }`}
-            >
-              Admisión
-            </Link>
-            <ul className="md:bg-white md:absolute md:text-black md:w-[300%] md:top-[130%] md:opacity-0 md:invisible md:group-hover:visible md:group-hover:opacity-100 transition-all duration-300 md:group-hover:-translate-y-3">
-              <li>
-                <Link href="/" className="py-10 px-3 text-center flex flex-row justify-center items-center hover:bg-gray-300">
-                  Aranceles Institucionales
-                </Link>
-              </li>
-              <li>
-                <Link href="/" className="py-10 px-3 text-center flex flex-row justify-center items-center hover:bg-gray-300">
-                  Calendario Academico
-                </Link>
-              </li>
-              <li>
-                <Link href="/" className="py-10 px-3 text-center flex flex-row justify-center items-center hover:bg-gray-300">
-                  Instructivo de Matricula
-                </Link>
-              </li>
-              <li>
-                <Link href="/" className="py-10 px-3 text-center flex flex-row justify-center items-center hover:bg-gray-300">
-                  Reglamentos
-                </Link>
-              </li>
-            </ul>
+        <div className="flex min-h-full flex-col p-5">
+          <div className="flex justify-end">
+            <button type="button" onClick={() => dialogo.current?.close()} className="inline-flex min-h-11 items-center gap-2 rounded-medio px-3 font-semibold">
+              <X aria-hidden="true" className="size-5" />
+              Cerrar
+            </button>
           </div>
-        </li>
-
-        {/*Segunda opcion*/}
-        <li className="flex flex-col">
-          {/*Boton que despliega el menu de opciones de Oferta Academica (Oculto en vista de PC)*/}
-          <button
-            onClick={() => Menu(2)}
-            className={`py-10 px-8 flex flex-row justify-start items-center md:hidden ${
-              scrolled ? "hover:bg-blue-700" : "hover:bg-blue-700"
-            }`}
-          >
-            <img src="/images/OfertaAcademica.png" alt="WhiteShield" className="w-7" />
-            <span className="px-4">Oferta Academica</span>
-            <img src="/images/Arrow.png" alt="LogoWhite" className="absolute w-[15px] right-5 Flecha" />
-          </button>
-
-          {/*Contenedor que almacena el menu de opciones de Oferta Academica, en vista de PC, se trabaja directamente con este contenedor*/}
-          <div
-            className={`${
-              open == 2
-                ? "transition-all duration-300"
-                : "transition-all duration-300 translate-x-[-100%]"
-            } z-20 absolute flex-col h-[100vh] w-[100%] top-[0vh] bg-white text-black
-            md:translate-x-[0] md:static  md:flex md:flex-col md:h-auto md:w-auto md:bg-transparent md:items-center group`}
-          >
-            {/*Boton que cierra el menu desplegable (Oculto en vista de PC)*/}
-            <div className="flex w-[100%] justify-end md:hidden">
-              <button onClick={() => Menu(0)} className=" w-[70px] h-[50px] flex m-1 justify-center items-center">
-                <div className="absolute w-[35px] h-[3px] bg-black rotate-45"></div>
-                <div className="absolute w-[35px] h-[3px] bg-black -rotate-45"></div>
-              </button>
-            </div>
-
-            {/*Link para la pagina de Oferta Academica*/}
-            <Link
-              href="/ofertaAcademica"
-              className={`py-10 px-3 text-center flex flex-row justify-center items-center md:py-2 ${
-                scrolled ? "md:text-black" : "md:text-white md:hover:bg-transparent"
-              }`}
-            >
-              Oferta academica
-            </Link>
-            <ul className="md:bg-white md:absolute md:text-black md:w-[300%] md:top-[130%] md:opacity-0 md:invisible md:group-hover:visible md:group-hover:opacity-100 transition-all duration-300 md:group-hover:-translate-y-3">
-              <li>
-                <Link href="/ofertaAcademica/fics" className="py-10 px-3 text-center flex flex-row justify-center items-center hover:bg-gray-300">
-                  Facultad de Ingenieria y Ciencias Naturales
-                </Link>
-              </li>
-              <li>
-                <Link href="/ofertaAcademica/fecs" className="py-10 px-3 text-center flex flex-row justify-center items-center hover:bg-gray-300">
-                  Facultad de Economia y Ciencias Sociales
-                </Link>
-              </li>
-              <li>
-                <Link href="/ofertaAcademica/fcj" className="py-10 px-3 text-center flex flex-row justify-center items-center hover:bg-gray-300">
-                  Facultad de Ciencias Juridicas
-                </Link>
-              </li>
-              <li>
-                <Link href="/ofertaAcademica/escuelaEducacion" className="py-10 px-3 text-center flex flex-row justify-center items-center hover:bg-gray-300">
-                  Escuela de Educacion
-                </Link>
-              </li>
-              <li>
-                <Link href="/ofertaAcademica/maestrias" className="py-10 px-3 text-center flex flex-row justify-center items-center hover:bg-gray-300">
-                  Maestrias
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </li>
-
-        {/*Tercera opcion*/}
-        <li className="flex flex-col">
-          {/*Boton que despliega el menu de opciones de Institución (Oculto en vista de PC)*/}
-          <button
-            onClick={() => Menu(3)}
-            className={`py-10 px-8 flex flex-row justify-start items-center md:hidden ${
-              scrolled ? "hover:bg-blue-700" : "hover:bg-blue-700"
-            }`}
-          >
-            <img src="/images/Institucion.png" alt="WhiteShield" className="w-7" />
-            <span className="px-4">Institución</span>
-            <img src="/images/Arrow.png" alt="LogoWhite" className="absolute w-[15px] right-5 Flecha" />
-          </button>
-
-          {/*Contenedor que almacena el menu de opciones de Institución, en vista de PC, se trabaja directamente con este contenedor*/}
-          <div
-            className={`${
-              open == 3
-                ? "transition-all duration-300"
-                : "transition-all duration-300 translate-x-[-100%]"
-            } z-20 absolute flex-col h-[100vh] w-[100%] top-[0vh] bg-white text-black
-            md:translate-x-[0] md:static  md:flex md:flex-col md:h-auto md:w-auto md:bg-transparent md:items-center group`}
-          >
-            {/*Boton que cierra el menu desplegable (Oculto en vista de PC)*/}
-            <div className="flex w-[100%] justify-end md:hidden">
-              <button onClick={() => Menu(0)} className=" w-[70px] h-[50px] flex m-1 justify-center items-center md:hidden">
-                <div className="absolute w-[35px] h-[3px] bg-black rotate-45"></div>
-                <div className="absolute w-[35px] h-[3px] bg-black -rotate-45"></div>
-              </button>
-            </div>
-
-            {/*Link para la pagina de Institución*/}
-            <Link
-              href="/nuestraInstitucion"
-              className={`py-10 px-3 text-center flex flex-row justify-center items-center md:py-2 ${
-                scrolled ? "md:text-black1" : "md:text-white md:hover:bg-transparent"
-              }`}
-            >
-              Institución
-            </Link>
-            <ul className="md:bg-white md:absolute md:text-black md:w-[300%] md:top-[130%] md:opacity-0 md:invisible md:group-hover:visible md:group-hover:opacity-100 transition-all duration-300 md:group-hover:-translate-y-3">
-              <li>
-                <Link href="/nuestraInstitucion/tourUSO" className="py-10 px-3 text-center flex flex-row justify-center items-center hover:bg-gray-300">
-                  Tour USO
-                </Link>
-              </li>
-              <li>
-                <Link href="/" className="py-10 px-3 text-center flex flex-row justify-center items-center hover:bg-gray-300">
-                  Investigaciones USO
-                </Link>
-              </li>
-              <li>
-                <Link href="/" className="py-10 px-3 text-center flex flex-row justify-center items-center hover:bg-gray-300">
-                  Espacio USO
-                </Link>
-              </li>
-              <li>
-                <Link href="/" className="py-10 px-3 text-center flex flex-row justify-center items-center hover:bg-gray-300">
-                  Unidades Academicas
-                </Link>
-              </li>
-            </ul>
-          </div>
-        </li>
-        <li className="flex flex-col">
-          <Link
-            href="/"
-            className={`py-10 px-8 flex justify-start items-center md:px-0 ${
-              scrolled ? "md:text-black" : "md:hover:bg-blue-700 md:hover:bg-transparent"
-            }`}
-          >
-            <img
-              src="/images/EducacionContinua.png"
-              alt="WhiteShield"
-              className="w-7 h-7 md:hidden"
-            />
-            <span className="px-4">Educación Continua</span>
+          <nav aria-label="Principal en móvil" className="entra mt-2 flex-1">
+            {menu.map((g) => (
+              <details key={g.id} name="menu" open={ruta.startsWith(g.href)} className="group border-b border-line">
+                <summary className="titular flex min-h-16 list-none items-center justify-between text-2xl [&::-webkit-details-marker]:hidden">
+                  {g.nombre}
+                  <ChevronDown aria-hidden="true" className="size-6 text-azul transition-transform group-open:rotate-180" />
+                </summary>
+                <ul className="pb-4">
+                  {[[g.todo, g.href], ...g.items].map(([nombre, href]) => (
+                    <li key={href}>
+                      <Link href={href} onClick={() => dialogo.current?.close()} aria-current={ruta === href ? "page" : undefined} className="flex min-h-11 items-center text-lg text-muted aria-[current=page]:font-semibold aria-[current=page]:text-azul">
+                        {nombre}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ))}
+          </nav>
+          <Link href="/admision/instructivoMatricula" onClick={() => dialogo.current?.close()} className="btn btn-principal mt-6 w-full">
+            Quiero estudiar aquí
           </Link>
-        </li>
-        <li className="flex flex-col">
-          <Link
-            href="/"
-            className={`py-10 px-8 flex justify-start items-center md:px-0 ${
-              scrolled ? "md:text-black" : "md:hover:bg-blue-600 md:hover:bg-transparent"
-            }`}
-          ><img
-              src="/images/DireccionCPS.png"
-              alt="DireccionIcon"
-              className="w-7 h-7 md:hidden"
-            /><span className="px-4">Dirección de Calidad, Investigación y Proyección Social</span>
-          </Link>
-        </li>
-      </ul>
-    </nav>
+          <ul className="mt-4 flex flex-wrap gap-x-5">
+            {plataformas.map(([nombre, href]) => (
+              <li key={nombre}>
+                <a href={href} className="inline-flex min-h-11 items-center text-muted underline underline-offset-4">
+                  {nombre}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </dialog>
+    </header>
   );
 }

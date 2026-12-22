@@ -1,0 +1,100 @@
+/** Aranceles 2025, tal como aparecen en las páginas 14 y 15 del Catálogo Institucional 2025. */
+export const aranceles = [
+  {
+    grupo: "Ingreso y matrícula",
+    filas: [
+      ["Curso preuniversitario", 30],
+      ["Curso propedéutico para las carreras en Educación", 60],
+      ["Prueba psicológica para las carreras en Educación", 10],
+      ["Prueba física, solo para Educación Física", 25],
+      ["Equivalencia de materias", 50],
+      ["Matrícula por ciclo", 65],
+      ["Cuota mensual, 6 por ciclo", 60],
+      ["Cuota mensual por llevar una sola materia, 6 por ciclo", 45],
+      ["Seguro de accidentes por ciclo", 5],
+    ],
+  },
+  {
+    grupo: "Prácticas de laboratorio por materia",
+    filas: [
+      ["Laboratorio de centro de cómputo", 30],
+      ["Laboratorio de ingenierías", 30],
+      ["Laboratorio de química, biología y ciencias", 30],
+    ],
+  },
+  {
+    grupo: "Seminario de graduación",
+    filas: [
+      ["Matrícula del seminario de graduación", 90],
+      ["Cuota de seminario y asesoría de tesis, 12 cuotas", 70],
+      ["Seguro de accidentes por ciclo", 5],
+      ["Curso de redacción y ortografía", 60],
+      ["Defensa de tesis, grupo de 3 estudiantes", 200],
+      ["Defensa de tesis, grupo de 2 estudiantes", 275],
+      ["Defensa de tesis, 1 estudiante", 500],
+      ["Gastos de graduación", 300],
+      ["Apertura de expediente, Ciencias Jurídicas", 90],
+      ["Examen privado, Ciencias Jurídicas, 4 cuotas de $167.50", 670],
+    ],
+  },
+  {
+    grupo: "Constancias, certificaciones y cartas",
+    filas: [
+      ["Constancia de alumno activo", 10],
+      ["Constancia de buena conducta", 10],
+      ["Constancia de horario de clase", 10],
+      ["Constancia de notas de un ciclo", 10],
+      ["Constancia por solvencia de pagos de un ciclo", 10],
+      ["Solicitud de programas al retirarse, cada uno", 10],
+      ["Constancia de apertura de expediente", 10],
+      ["Constancia por presupuesto de la carrera", 10],
+      ["Constancia para prácticas de Ciencias Jurídicas, con 70% de materias aprobadas", 15],
+      ["Certificación parcial de notas", 15],
+      ["Certificación global de notas para egresados o graduados, copia extra", 20],
+      ["Certificación de graduados de Ingeniería Eléctrica", 20],
+      ["Carta de egresado, copia extra", 15],
+    ],
+  },
+  {
+    grupo: "Ciclos complementarios",
+    filas: [
+      ["Ciclo complementario de 3 unidades valorativas, mínimo 15 alumnos", 70],
+      ["Ciclo complementario de 4 unidades valorativas, mínimo 15 alumnos", 75],
+    ],
+  },
+  {
+    grupo: "Otros aranceles académicos",
+    filas: [
+      ["Reposición de comprobante de inscripción", 5],
+      ["Adición de materia", 5],
+      ["Retiro de materia", 5],
+      ["Retiro de materias del ciclo", 25],
+      ["Cambio de grupo", 25],
+      ["Cambio de carrera", 25],
+      ["Examen diferido y de reposición", 20],
+      ["Revisión de examen", 15],
+      ["Reposición de carné de estudiante", 10],
+    ],
+  },
+  {
+    grupo: "Otros aranceles",
+    filas: [
+      ["Recargo por cuota mensual extemporánea", 5],
+      ["Recargo por inscripción extemporánea", 20],
+      ["Reposición de libreta de pago", 10],
+      ["Atestados", 15],
+      ["Reposición de título", 175],
+    ],
+  },
+  {
+    grupo: "Maestría en Neuropsicología del Aprendizaje",
+    filas: [
+      ["Matrícula por ciclo", 100],
+      ["Cuota mensual, 6 por ciclo", 120],
+      ["Seminarios", 80],
+      ["Defensa de anteproyecto", 400],
+      ["Defensa de tesis", 425],
+      ["Gastos de graduación", 475],
+    ],
+  },
+];
