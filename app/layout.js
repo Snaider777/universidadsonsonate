@@ -18,7 +18,7 @@ export default function RootLayout({ children }) {
   return (
     <html lang="es">
       <body>
-        <a href="#contenido" className="btn btn-principal fixed left-4 top-4 z-50 -translate-y-24 focus:translate-y-0">
+        <a href="#contenido" className="no-imprimir btn btn-principal fixed left-4 top-4 z-50 -translate-y-24 focus:translate-y-0">
           Saltar al contenido
         </a>
         <Movimiento>

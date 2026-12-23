@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { calcularCiclo, notaNecesaria, redondearNota } from "../lib/costos.js";
 import { eventosDelDia, rango, semanas, fechaLarga } from "../lib/calendario.js";
 import { buscarCarreras } from "../lib/texto.js";
-import { carreras } from "../data/carreras.js";
+import { carreras, carreraPorSlug, casoDe } from "../data/carreras.js";
 import { facultades } from "../data/facultades.js";
 import { eventos, tipos } from "../data/calendario.js";
 
@@ -57,6 +57,13 @@ test("17 carreras con datos completos y sin repetir", () => {
     assert.equal(c.ciclos, c.anios * 2, c.slug);
     assert.equal(c.haras.length, 4, c.slug);
   }
+});
+
+test("cada carrera abre la calculadora en su propio caso", () => {
+  assert.equal(casoDe(carreraPorSlug("maestria-en-neuropsicologia-del-aprendizaje")), "?nivel=maestria");
+  assert.equal(casoDe(carreraPorSlug("licenciatura-en-educacion-fisica")), "?area=educacionFisica");
+  assert.equal(casoDe(carreraPorSlug("licenciatura-en-matematica")), "?area=educacion");
+  assert.equal(casoDe(carreraPorSlug("ingenieria-electrica")), "");
 });
 
 test("la búsqueda ignora tildes y entiende palabras de uso común", () => {

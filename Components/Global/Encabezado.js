@@ -37,7 +37,7 @@ export default function Encabezado({ titulo, texto, migas = [], foto, fotoAlt = 
         </div>
         {foto && (
           <div className="entra-escudo ml-auto hidden w-full max-w-[17.5rem] lg:block">
-            <FotoEscudo nombre={foto} alt={fotoAlt} posicion={posicion} sizes="280px" prioridad />
+            <FotoEscudo nombre={foto} alt={fotoAlt} posicion={posicion} sizes="280px" />
           </div>
         )}
       </div>

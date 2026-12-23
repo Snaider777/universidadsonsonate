@@ -10,7 +10,7 @@ const altFotos = { torre: "Torre de la USO con las siglas de la universidad", ae
 export default function NuestraInstitucion() {
   return (
     <>
-      <Encabezado titulo="Una universidad que nació en Sonsonate y para Sonsonate" texto="Desde 1982 forma profesionales sin que tengan que irse de su ciudad." foto="torre" fotoAlt="Torre de la USO con las siglas de la universidad" posicion="object-[42%_40%]" />
+      <Encabezado titulo="Una universidad que nació en Sonsonate y para Sonsonate" texto="Desde 1982 forma profesionales sin que tengan que irse de su ciudad." foto="torre" fotoAlt="Torre de la USO con las siglas de la universidad" posicion="object-[0%_40%]" />
 
       <section aria-label="Misión, visión y valores" className="caja grid gap-x-16 gap-y-14 py-16 sm:py-24 lg:grid-cols-2">
         <div data-reveal="">

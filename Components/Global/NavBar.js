@@ -12,6 +12,7 @@ const limpia = (r) => r.replace(/\/$/, "") || "/";
 function Grupo({ grupo, abierto, abrir, cerrar, ruta }) {
   const activo = ruta.startsWith(grupo.href);
   const boton = useRef(null);
+  const puntero = useRef("");
   return (
     <li
       className="relative"
@@ -30,7 +31,11 @@ function Grupo({ grupo, abierto, abrir, cerrar, ruta }) {
         type="button"
         aria-expanded={abierto}
         aria-controls={`menu-${grupo.id}`}
-        onClick={() => (abierto ? cerrar() : abrir())}
+        onPointerDown={(e) => {
+          puntero.current = e.pointerType;
+        }}
+        // Con ratón el menú ya se abrió al pasar por encima, así que el clic no debe cerrarlo.
+        onClick={(e) => (!abierto || (e.detail > 0 && puntero.current === "mouse") ? abrir() : cerrar())}
         className={`inline-flex min-h-11 items-center gap-1.5 rounded-medio px-3.5 font-medium transition-colors hover:bg-action-soft hover:text-azul ${activo ? "text-azul" : ""}`}
       >
         {grupo.nombre}
@@ -77,9 +82,9 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface">
-      <div className="caja flex h-[4.5rem] items-center justify-between gap-6">
-        <Link href="/" aria-label="Universidad de Sonsonate, inicio" className="shrink-0 rounded-medio">
-          <Foto nombre="logo-color" alt="" prioridad sizes="132px" className="h-12 w-auto" />
+      <div className="caja flex h-[4.5rem] items-center justify-between gap-3 sm:gap-6">
+        <Link href="/" aria-label="Universidad de Sonsonate, inicio" className="min-w-0 rounded-medio">
+          <Foto nombre="logo-color" alt="" prioridad sizes="132px" className="h-auto max-h-12 w-auto max-w-full" />
         </Link>
         <nav aria-label="Principal" className="hidden lg:block">
           <ul className="flex items-center gap-1">
@@ -93,7 +98,7 @@ export default function Navbar() {
             </li>
           </ul>
         </nav>
-        <button type="button" onClick={() => dialogo.current?.showModal()} className="inline-flex min-h-11 items-center gap-2 rounded-medio px-3 font-semibold lg:hidden">
+        <button type="button" onClick={() => dialogo.current?.showModal()} className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-medio px-3 font-semibold lg:hidden">
           <Menu aria-hidden="true" className="size-5" />
           Menú
         </button>

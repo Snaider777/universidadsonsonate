@@ -15,10 +15,10 @@ export default function UnidadesAcademicas() {
           </h2>
           <ul className="mt-8 border-t-2 border-[var(--blue-800)]">
             {contactos.map((c) => (
-              <li key={c.nombre} className="grid items-baseline gap-x-10 gap-y-1 border-b border-line py-5 md:grid-cols-[1fr_1.4fr_auto]">
+              <li key={c.nombre} className="grid items-baseline gap-x-10 gap-y-1 border-b border-line py-5 lg:grid-cols-[1fr_1.2fr_20rem]">
                 <h3 className="titulo text-xl">{c.nombre}</h3>
                 <p className="text-muted">{c.para}</p>
-                <p className="flex flex-wrap gap-x-6 md:flex-col md:items-end">
+                <p className="flex flex-wrap gap-x-6 lg:flex-col lg:items-end">
                   <a href={`tel:+503${c.telefono.replace(" ", "")}`} className="enlace dato inline-flex min-h-11 items-center text-lg">
                     {c.telefono}
                   </a>

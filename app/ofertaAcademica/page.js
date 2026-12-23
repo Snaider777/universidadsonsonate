@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import Encabezado from "@/Components/Global/Encabezado";
 import Explorador from "@/Components/Locale/ofertaAcademica/Explorador";
 
@@ -17,9 +16,7 @@ export default function OfertaAcademica() {
         fotoAlt="Estudiantes de la USO con sus cuadernos en el jardín del campus"
         posicion="object-[42%_50%]"
       />
-      <Suspense fallback={<p className="caja py-20">Cargando las carreras</p>}>
-        <Explorador />
-      </Suspense>
+      <Explorador />
     </>
   );
 }

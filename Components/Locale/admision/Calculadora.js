@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { Minus, Plus } from "lucide-react";
 import { calcularCiclo, CUOTAS } from "@/lib/costos";
 
@@ -33,6 +33,15 @@ export default function Calculadora() {
   const [unaMateria, setUnaMateria] = useState(false);
   const [laboratorios, setLaboratorios] = useState(1);
   const pregrado = nivel === "pregrado";
+  const maximo = unaMateria ? 1 : 5;
+
+  // La ficha de cada carrera enlaza aquí con su nivel o su área.
+  useLayoutEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    if (q.get("nivel") === "maestria") setNivel("maestria");
+    if (areas.some(([id]) => id === q.get("area"))) setArea(q.get("area"));
+  }, []);
+
   const r = calcularCiclo({ nivel, ingreso, area, unaMateria, laboratorios });
   const lineas = [...r.unaVez.map(([n, v]) => [`${n}, un solo pago`, v]), ...r.lineas, [`${CUOTAS} cuotas de $${r.cuota}`, r.cuotas]];
 
@@ -50,11 +59,11 @@ export default function Calculadora() {
                 Materias con laboratorio
               </p>
               <div className="mt-3 flex items-center gap-3">
-                <button type="button" aria-label="Quitar un laboratorio" disabled={laboratorios === 0} onClick={() => setLaboratorios((l) => l - 1)} className="btn btn-borde size-11 px-0 disabled:cursor-not-allowed disabled:text-[var(--gray-400)]">
+                <button type="button" aria-label="Quitar un laboratorio" aria-disabled={laboratorios === 0} onClick={() => setLaboratorios((l) => Math.max(0, l - 1))} className="btn btn-borde size-11 px-0">
                   <Minus aria-hidden="true" className="size-5" />
                 </button>
                 <output aria-live="polite" className="titular w-10 text-center text-2xl">{laboratorios}</output>
-                <button type="button" aria-label="Agregar un laboratorio" disabled={laboratorios === (unaMateria ? 1 : 5)} onClick={() => setLaboratorios((l) => l + 1)} className="btn btn-borde size-11 px-0 disabled:cursor-not-allowed disabled:text-[var(--gray-400)]">
+                <button type="button" aria-label="Agregar un laboratorio" aria-disabled={laboratorios === maximo} onClick={() => setLaboratorios((l) => Math.min(maximo, l + 1))} className="btn btn-borde size-11 px-0">
                   <Plus aria-hidden="true" className="size-5" />
                 </button>
               </div>

@@ -12,8 +12,8 @@ const accesos = [
 export default function Hero() {
   return (
     <section aria-labelledby="titulo-inicio" className="bg-brand-deep">
-      <div className="sobre-marca relative isolate overflow-hidden text-onbrand">
-        <div className="portada-foto absolute inset-0 -z-10">
+      <div className="sobre-marca relative isolate z-10 text-onbrand">
+        <div className="portada-foto absolute inset-0 -z-10 overflow-hidden">
           <Foto nombre="aerea" alt="" prioridad className="size-full object-cover object-[60%_50%]" />
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--blue-950)] via-[rgb(10_28_56/0.72)] to-[rgb(10_28_56/0.25)] lg:bg-gradient-to-r lg:from-[rgb(10_28_56/0.94)] lg:via-[rgb(10_28_56/0.66)] lg:to-transparent" />
         </div>
@@ -34,8 +34,8 @@ export default function Hero() {
       <nav aria-label="Accesos rápidos" className="sobre-marca caja text-onbrand">
         <ul className="grid divide-y divide-white/15 md:grid-cols-3 md:divide-x md:divide-y-0">
           {accesos.map(([titulo, texto, href, Icono]) => (
-            <li key={href}>
-              <Link href={href} className="group flex min-h-24 items-center gap-4 py-5 md:px-7 md:group-first:pl-0">
+            <li key={href} className="md:[&:first-child>a]:pl-0 md:[&:last-child>a]:pr-0">
+              <Link href={href} className="group flex min-h-24 items-center gap-4 py-5 md:px-7">
                 <Icono aria-hidden="true" className="size-7 shrink-0 text-verde-vivo" strokeWidth={1.75} />
                 <span className="flex-1">
                   <span className="titulo block text-lg">{titulo}</span>

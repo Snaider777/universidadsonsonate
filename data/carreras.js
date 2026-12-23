@@ -265,3 +265,9 @@ export const carreraPorSlug = (slug) => carreras.find((c) => c.slug === slug);
 export const carrerasDe = (facultad) => carreras.filter((c) => c.facultad === facultad);
 export const esPosgrado = (c) => c.grado === "Maestría";
 export const esEducacion = (c) => c.facultad === "escuelaEducacion";
+/** Parámetros con los que la calculadora de aranceles abre el caso de esta carrera. */
+export const casoDe = (c) => {
+  if (esPosgrado(c)) return "?nivel=maestria";
+  if (c.slug === "licenciatura-en-educacion-fisica") return "?area=educacionFisica";
+  return esEducacion(c) ? "?area=educacion" : "";
+};

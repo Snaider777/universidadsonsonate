@@ -7,7 +7,7 @@ export const metadata = { title: "Investigación y proyección social", descript
 export default function Investigaciones() {
   return (
     <>
-      <Encabezado titulo="Investigar aquí, resolver aquí" texto="Dos centros, cuatro laboratorios y programas que llegan a empresas, cooperativas y familias de Sonsonate." migas={[["Institución", "/nuestraInstitucion"]]} foto="computo" fotoAlt="Centro de cómputo de la USO con filas de computadoras" />
+      <Encabezado titulo="Investigar aquí, resolver aquí" texto="Dos centros, cuatro laboratorios y programas que llegan a empresas, cooperativas y familias de Sonsonate." migas={[["Institución", "/nuestraInstitucion"]]} foto="computo" fotoAlt="Centro de cómputo de la USO con filas de computadoras" posicion="object-[100%_50%]" />
 
       <section aria-labelledby="titulo-centros" className="caja py-16 sm:py-24">
         <h2 id="titulo-centros" className="titular text-3xl sm:text-4xl">

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Check, Printer, RotateCcw } from "lucide-react";
 import { documentos } from "@/data/institucion";
+import { enfocar } from "@/lib/foco";
 
 const CLAVE = "uso-documentos";
 
@@ -35,7 +36,7 @@ export default function ListaDocumentos() {
   return (
     <div className="rounded-grande bg-sunken p-6 sm:p-9">
       <div className="flex flex-wrap items-baseline justify-between gap-4">
-        <h2 className="titular text-3xl">Tus documentos</h2>
+        <h2 className="titular min-w-0 text-3xl">Tus documentos</h2>
         <p role="status" className="dato text-lg">
           {completo ? "Todo listo" : `${listos.length} de ${documentos.length} listos`}
         </p>
@@ -49,8 +50,8 @@ export default function ListaDocumentos() {
           return (
             <li key={d.id} className="border-t border-line-strong/40">
               <label className="group flex min-h-16 cursor-pointer items-center gap-4 py-4">
-                <input type="checkbox" checked={listo} onChange={() => alternar(d.id)} className="peer sr-only" />
-                <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-medio border-2 border-line-strong bg-surface text-white transition-colors peer-checked:border-[var(--green-600)] peer-checked:bg-verde peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--focus)]">
+                <input id={`documento-${d.id}`} type="checkbox" checked={listo} onChange={() => alternar(d.id)} className="peer sr-only" />
+                <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-medio border-2 border-line-strong bg-surface text-white transition-colors [print-color-adjust:exact] peer-checked:border-[var(--green-600)] peer-checked:bg-verde peer-focus-visible:outline peer-focus-visible:outline-[3px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--focus)]">
                   {listo && <Check className="size-5" strokeWidth={3} />}
                 </span>
                 <span className={`text-lg transition-colors ${listo ? "text-muted" : ""}`}>{d.texto}</span>
@@ -65,7 +66,7 @@ export default function ListaDocumentos() {
           Imprimir la lista
         </button>
         {listos.length > 0 && (
-          <button type="button" onClick={() => setListos([])} className="btn btn-borde">
+          <button type="button" onClick={(e) => { setListos([]); enfocar(e, `documento-${documentos[0].id}`); }} className="btn btn-borde">
             <RotateCcw aria-hidden="true" className="size-5" />
             Empezar de nuevo
           </button>

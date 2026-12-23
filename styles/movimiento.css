@@ -8,7 +8,9 @@
   /* Entrada de la portada. La foto nace dentro del escudo y crece hasta llenar la pantalla. */
   .portada-foto { animation: abrir-escudo 1.5s cubic-bezier(0.7, 0, 0.2, 1) both; }
   .portada-foto img { animation: acercar 2.2s var(--ease-out) both; }
-  .portada-texto > * { animation: subir 0.8s var(--ease-out) both; animation-delay: calc(0.55s + var(--i, 0) * 90ms); }
+  .portada-texto > * { animation: subir 0.45s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 60ms); }
+  /* El título solo se mueve, para que se lea desde el primer cuadro. */
+  .portada-texto > h1 { animation-name: subir-solo; }
 
   .entra { animation: subir 0.7s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 80ms); }
   .entra-escudo { animation: escudo 0.9s var(--ease-out) both 0.1s; }
@@ -33,6 +35,7 @@
   }
   @keyframes acercar { from { transform: scale(1.14); } }
   @keyframes subir { from { opacity: 0; transform: translateY(22px); } }
+  @keyframes subir-solo { from { transform: translateY(16px); } }
   @keyframes escudo { from { opacity: 0; transform: scale(0.86); } }
   @keyframes deriva { from { transform: translateY(-5%) scale(1.12); } to { transform: translateY(5%) scale(1.12); } }
 }

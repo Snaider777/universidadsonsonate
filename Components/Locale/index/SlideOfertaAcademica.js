@@ -40,7 +40,7 @@ export default function SlideOfertaAcademica() {
           </Link>
         </div>
 
-        <div className="mt-12 grid gap-8 lg:grid-cols-[1fr_1.25fr] lg:gap-14">
+        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1.25fr] lg:gap-14">
           <div role="tablist" aria-label="Facultades" aria-orientation="vertical" onKeyDown={teclas} className="border-t border-[var(--blue-200)]">
             {facultades.map((x, i) => (
               <button
@@ -58,7 +58,7 @@ export default function SlideOfertaAcademica() {
                 className="group relative flex w-full items-baseline justify-between gap-4 border-b border-[var(--blue-200)] py-4 pr-2 text-left transition-[color,padding] duration-300 ease-suave aria-selected:pl-5 aria-selected:text-azul"
               >
                 {i === activa && <motion.span layoutId="marca-facultad" transition={{ duration: 0.45, ease: suave }} className="absolute inset-y-2 left-0 w-1.5 rounded-full bg-verde" />}
-                <span className="titulo text-xl sm:text-2xl">{x.nombre}</span>
+                <span className="titulo min-w-0 text-xl sm:text-2xl">{x.nombre}</span>
                 <span className="dato whitespace-nowrap text-muted">
                   {carrerasDe(x.id).length} {carrerasDe(x.id).length === 1 ? "carrera" : "carreras"}
                 </span>
@@ -73,8 +73,8 @@ export default function SlideOfertaAcademica() {
                 <ul className="mt-6">
                   {lista.map((c) => (
                     <li key={c.slug} className="border-t border-white/15 last:border-b">
-                      <Link href={`/ofertaAcademica/carrera/${c.slug}`} className="group/c flex min-h-14 items-center justify-between gap-5 py-2.5">
-                        <span className="titulo text-lg leading-snug transition-transform duration-300 ease-suave group-hover/c:translate-x-1.5">{c.nombre}</span>
+                      <Link href={`/ofertaAcademica/carrera/${c.slug}`} className="group/c flex min-h-14 items-center justify-between gap-x-5 py-2.5 letra-grande:flex-wrap">
+                        <span className="titulo min-w-0 text-lg leading-snug transition-transform duration-300 ease-suave group-hover/c:translate-x-1.5">{c.nombre}</span>
                         <span className="dato flex shrink-0 items-center gap-3 text-onbrand-muted">
                           {c.anios} años
                           <ArrowRight aria-hidden="true" className="size-4 text-verde-vivo" />

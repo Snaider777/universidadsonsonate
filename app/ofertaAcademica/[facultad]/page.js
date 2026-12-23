@@ -5,7 +5,7 @@ import { carrerasDe } from "@/data/carreras";
 import { facultades, facultadPorId } from "@/data/facultades";
 
 const fotos = {
-  fics: ["torre", "Torre de la USO con las siglas de la universidad", "object-[42%_40%]"],
+  fics: ["torre", "Torre de la USO con las siglas de la universidad", "object-[0%_40%]"],
   fecs: ["muro", "Estudiantes frente al muro verde de la USO", "object-[50%_70%]"],
   fcj: ["lectura", "Estudiante leyendo un libro en la biblioteca", "object-center"],
   escuelaEducacion: ["equipo", "Grupo de estudiantes frente a la torre de la USO", "object-center"],
@@ -54,7 +54,7 @@ export default async function Facultad({ params }) {
                   </span>
                   <span className="dato flex items-center gap-6 text-muted sm:flex-col sm:items-end sm:gap-1">
                     <span className="font-semibold text-ink">{c.anios} años</span>
-                    <span>{c.asignaturas} materias</span>
+                    <span>{c.asignaturas} {c.unidad ?? "materias"}</span>
                     <ArrowRight aria-hidden="true" className="mt-1 size-5 text-azul transition-transform duration-300 ease-suave group-hover:translate-x-1.5" />
                   </span>
                 </Link>

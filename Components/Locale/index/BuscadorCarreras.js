@@ -36,7 +36,7 @@ export default function BuscadorCarreras() {
   function enviar(e) {
     e.preventDefault();
     if (indice >= 0 && opciones[indice]) ir(opciones[indice]);
-    else router.push(texto.trim() ? `/ofertaAcademica?buscar=${encodeURIComponent(texto.trim())}` : "/ofertaAcademica");
+    else router.push(texto.trim() ? `/ofertaAcademica?buscar=${encodeURIComponent(texto.trim())}#resultados` : "/ofertaAcademica");
   }
 
   return (
@@ -44,8 +44,8 @@ export default function BuscadorCarreras() {
       <label htmlFor={id} className="titulo block text-lg">
         ¿Qué te gustaría estudiar?
       </label>
-      <div className="mt-2 flex gap-2">
-        <div className="relative flex-1">
+      <div className="mt-2 flex gap-2 letra-grande:flex-wrap">
+        <div className="relative min-w-0 flex-1 letra-grande:basis-full">
           <Search aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted" />
           <input
             ref={entrada}

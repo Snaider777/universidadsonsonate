@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { useCallback, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Maximize2 } from "lucide-react";
+import Direccion from "@/Components/Global/Direccion";
 import Foto from "@/Components/Global/Foto";
 import { arboles, caminos, grupos, lugares, terreno } from "@/data/campus";
+import { enfocar } from "@/lib/foco";
 
 // Marco del dibujo en el sistema de coordenadas del plano.
 const X = 0;
@@ -28,14 +29,11 @@ function encuadre(lugar) {
 }
 
 export default function MapaUSO() {
-  const inicial = Number(useSearchParams().get("lugar"));
-  const [activo, setActivo] = useState(() => lugares.find((l) => l.n === inicial) ?? null);
+  const [activo, setActivo] = useState(null);
   const [resaltado, setResaltado] = useState(null);
   const mapa = useRef(null);
 
-  useEffect(() => {
-    window.history.replaceState(null, "", window.location.pathname + (activo ? `?lugar=${activo.n}` : ""));
-  }, [activo]);
+  const leer = useCallback((q) => setActivo(lugares.find((l) => l.n === Number(q.get("lugar"))) ?? null), []);
 
   function elegirDeLista(l) {
     setActivo(l);
@@ -44,6 +42,7 @@ export default function MapaUSO() {
 
   return (
     <div className="caja grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+      <Direccion cadena={activo ? `lugar=${activo.n}` : ""} alLeer={leer} />
       <div ref={mapa} className="scroll-mt-24 lg:sticky lg:top-24 lg:self-start">
         <div className="relative overflow-hidden rounded-grande bg-[var(--gray-100)]">
           {/* El dibujo es para verlo y tocarlo. La lista de al lado ofrece lo mismo con teclado y lector de pantalla. */}
@@ -108,7 +107,7 @@ export default function MapaUSO() {
             </g>
           </svg>
           {activo && (
-            <button type="button" onClick={() => setActivo(null)} className="btn btn-claro absolute right-4 top-4 shadow-[0_8px_24px_-10px_rgb(10_28_56/0.6)]">
+            <button type="button" onClick={(e) => { setActivo(null); enfocar(e, `lugar-${activo.n}`, { preventScroll: true }); }} className="btn btn-claro absolute right-4 top-4 shadow-[0_8px_24px_-10px_rgb(10_28_56/0.6)]">
               <Maximize2 aria-hidden="true" className="size-4" />
               Ver todo el campus
             </button>
@@ -159,6 +158,7 @@ export default function MapaUSO() {
               {lugares.filter((l) => l.grupo === id).map((l) => (
                 <li key={l.id} className="border-b border-line">
                   <button
+                    id={`lugar-${l.n}`}
                     type="button"
                     aria-pressed={activo?.id === l.id}
                     onClick={() => elegirDeLista(l)}

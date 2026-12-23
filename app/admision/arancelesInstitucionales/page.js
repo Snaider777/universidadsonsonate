@@ -25,7 +25,7 @@ export default function Aranceles() {
             {aranceles.map((g, i) => (
               <details key={g.grupo} open={i === 0} className="group border-b border-line">
                 <summary className="titulo flex min-h-16 list-none items-center justify-between gap-4 text-xl hover:text-azul [&::-webkit-details-marker]:hidden">
-                  {g.grupo}
+                  <span className="min-w-0">{g.grupo}</span>
                   <span className="dato text-base font-normal text-muted">
                     <span className="group-open:hidden">{g.filas.length} conceptos</span>
                     <span className="hidden group-open:inline">Cerrar</span>

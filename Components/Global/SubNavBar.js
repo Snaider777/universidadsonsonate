@@ -3,7 +3,7 @@ import { plataformas, SITIO_OFICIAL } from "@/lib/rutas";
 /** Barra superior con las plataformas de estudiantes y el aviso de que este no es el sitio oficial. */
 export default function SubNavBar() {
   return (
-    <section aria-label="Aviso y plataformas" className="sobre-marca bg-brand-deep text-sm text-onbrand">
+    <section aria-label="Aviso y plataformas" className="no-imprimir sobre-marca bg-brand-deep text-sm text-onbrand">
       <div className="caja flex flex-wrap items-center justify-between gap-x-6">
         <p className="py-2 text-onbrand-muted">
           Proyecto académico de estudiantes.{" "}

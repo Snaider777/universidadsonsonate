@@ -15,7 +15,32 @@
     background: var(--surface);
     color: var(--text);
     line-height: 1.6;
+    /* Solo parte una palabra cuando no cabe, por ejemplo con la letra al 200% en el teléfono. */
+    overflow-wrap: break-word;
     text-rendering: optimizeLegibility;
+  }
+  /* Aire abajo para que la barra de comparar no tape lo que recibe el foco. */
+  html:has([data-comparar]) {
+    --alto-barra: 7rem;
+    scroll-padding-bottom: var(--alto-barra);
+  }
+  @media (min-width: 768px) and (min-height: 501px) {
+    html:has([data-comparar]) {
+      --alto-barra: 14rem;
+    }
+  }
+  /* Los botones de la propia barra ya están a la vista, así que no deben mover la página. */
+  [data-comparar] button {
+    scroll-margin-bottom: calc(-1 * var(--alto-barra));
+  }
+  /* Sin esto, la palabra más larga ensancha la columna más allá de la pantalla. */
+  .grid > * {
+    min-width: 0;
+  }
+  a,
+  summary,
+  label {
+    -webkit-tap-highlight-color: rgb(37 96 174 / 0.18);
   }
   h1,
   h2,
@@ -51,6 +76,16 @@
     @apply mx-auto w-full max-w-[78rem] px-5 sm:px-8;
   }
   /* Títulos anchos y datos angostos, igual que en el logo de la USO. */
+  .titular,
+  .titulo {
+    overflow-wrap: break-word;
+  }
+  @media (max-width: 15em) {
+    .titular,
+    .titulo {
+      hyphens: auto;
+    }
+  }
   .titular {
     font-stretch: var(--width-wide);
     font-weight: 760;
@@ -72,37 +107,30 @@
     min-height: var(--button-height);
     border-radius: var(--button-radius);
   }
+  .btn[aria-disabled="true"] {
+    color: var(--gray-400);
+    cursor: not-allowed;
+  }
+  .btn:not(:disabled, [aria-disabled="true"]):active,
+  .ficha:not(:disabled):active {
+    transform: scale(0.97);
+  }
   .btn-principal {
     background: var(--button-bg);
     color: var(--button-text);
-  }
-  .btn-principal:hover {
-    background: var(--button-bg-hover);
   }
   .btn-borde {
     border: 1px solid var(--line-strong);
     color: var(--text);
     background: var(--surface);
   }
-  .btn-borde:hover {
-    border-color: var(--action);
-    color: var(--action);
-    background: var(--action-soft);
-  }
   .btn-claro {
     background: var(--white);
     color: var(--blue-800);
   }
-  .btn-claro:hover {
-    background: var(--blue-100);
-  }
   .btn-linea {
     border: 1px solid var(--blue-300);
     color: var(--white);
-  }
-  .btn-linea:hover {
-    background: var(--blue-900);
-    border-color: var(--white);
   }
   .campo {
     @apply w-full px-4;
@@ -120,9 +148,6 @@
     @apply font-semibold text-azul underline decoration-2 underline-offset-4 transition-colors;
     text-decoration-color: var(--blue-300);
   }
-  .enlace:hover {
-    text-decoration-color: currentColor;
-  }
   .escudo {
     -webkit-mask: var(--escudo) center / 100% 100% no-repeat;
     mask: var(--escudo) center / 100% 100% no-repeat;
@@ -137,10 +162,15 @@
     border-radius: var(--radius-m);
     font-weight: 560;
     transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    print-color-adjust: exact;
   }
-  .ficha:hover {
-    border-color: var(--action);
-    color: var(--action);
+  @media (hover: hover) {
+    .btn-principal:hover { background: var(--button-bg-hover); }
+    .btn-borde:hover:not([aria-disabled="true"]) { border-color: var(--action); color: var(--action); background: var(--action-soft); }
+    .btn-claro:hover { background: var(--blue-100); }
+    .btn-linea:hover { background: var(--blue-900); border-color: var(--white); }
+    .enlace:hover { text-decoration-color: currentColor; }
+    .ficha:hover { border-color: var(--action); color: var(--action); }
   }
   .ficha[aria-pressed="true"],
   .ficha:has(input:checked) {
@@ -155,7 +185,7 @@
 
   /* Calendario */
   .dia {
-    @apply relative flex h-10 w-full items-center justify-center text-[0.9375rem];
+    @apply relative flex h-11 w-full items-center justify-center text-[0.9375rem];
     font-variant-numeric: tabular-nums;
   }
   .ev-ordinaria { background: var(--ev-ordinaria-bg); color: var(--ev-ordinaria-text); font-weight: 650; }
@@ -186,7 +216,20 @@
 
 @media (forced-colors: active) {
   .ev-ordinaria, .ev-extraordinaria, .ev-inicio, .ev-examen, .ev-reposicion, .ev-asueto, .ev-limite, .ev-pago { outline: 1px solid CanvasText; }
+  .ficha:has(input:checked),
+  .ficha[aria-pressed="true"],
+  [role="option"][aria-selected="true"],
+  [role="tab"][aria-selected="true"] {
+    forced-color-adjust: none;
+    background: Highlight !important;
+    color: HighlightText !important;
+    border-color: Highlight;
+  }
+  [role="option"][aria-selected="true"] span,
+  [role="tab"][aria-selected="true"] span { color: inherit !important; }
 }
 @media print {
-  header, footer, .no-imprimir { display: none !important; }
+  body > header, body > footer, .no-imprimir { display: none !important; }
+  /* Lo que espera entrar en pantalla también se imprime. */
+  [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
 }

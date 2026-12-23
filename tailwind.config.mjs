@@ -1,5 +1,7 @@
 /** Los colores apuntan a los tokens semánticos de styles/tokens.css. No se usan colores sueltos en los componentes. */
 export default {
+  // En pantallas táctiles el color de hover se quedaba pegado después de tocar.
+  future: { hoverOnlyWhenSupported: true },
   content: ["./Components/**/*.js", "./app/**/*.js", "./data/**/*.js"],
   theme: {
     extend: {
@@ -23,4 +25,6 @@ export default {
       transitionTimingFunction: { suave: "var(--ease-out)" },
     },
   },
+  // El em de una media query sigue el tamaño de letra del visitante, así que solo aplica en el teléfono con la letra muy grande.
+  plugins: [({ addVariant }) => addVariant("letra-grande", "@media (max-width: 15em)")],
 };

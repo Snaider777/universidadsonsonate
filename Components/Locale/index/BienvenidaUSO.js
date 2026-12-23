@@ -21,7 +21,7 @@ export default function BienvenidaUSO() {
             Bienvenida de la rectora
           </h2>
           <blockquote data-reveal="">
-            <p className="titular text-[clamp(1.7rem,3.6vw,2.9rem)] leading-[1.14] text-azul">{mensajeRectora.destacado}</p>
+            <p className="titular text-[clamp(1.7rem,3.6vw,2.9rem)] leading-[1.14] text-azul">«{mensajeRectora.destacado}»</p>
             <footer className="mt-7">
               <p className="font-semibold">{mensajeRectora.autora}</p>
               <p className="text-muted">{mensajeRectora.cargo}</p>

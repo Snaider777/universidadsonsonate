@@ -25,7 +25,7 @@ export default function Admision() {
           {secciones.map(([titulo, texto, href]) => (
             <li key={href} data-reveal="" className="border-b border-line">
               <Link href={href} className="group flex items-center justify-between gap-6 py-7">
-                <span>
+                <span className="min-w-0">
                   <h2 className="titular text-2xl transition-colors group-hover:text-azul sm:text-3xl">{titulo}</h2>
                   <span className="mt-1.5 block text-lg text-muted">{texto}</span>
                 </span>

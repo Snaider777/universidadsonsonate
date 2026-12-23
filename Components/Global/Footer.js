@@ -5,7 +5,7 @@ import Foto from "./Foto";
 export default function Footer() {
   return (
     <footer className="sobre-marca bg-brand-deep text-onbrand">
-      <div className="caja grid gap-12 py-16 lg:grid-cols-[1.1fr_2fr]">
+      <div className="caja grid gap-8 py-10 sm:gap-12 sm:py-16 lg:grid-cols-[1.1fr_2fr]">
         <div>
           <Foto nombre="logo-blanco" alt="Universidad de Sonsonate" sizes="200px" className="h-auto w-48" />
           <address className="mt-6 max-w-xs not-italic text-onbrand-muted">
@@ -17,7 +17,7 @@ export default function Footer() {
             </a>
           </p>
         </div>
-        <nav aria-label="Mapa del sitio" className="grid gap-10 sm:grid-cols-3">
+        <nav aria-label="Mapa del sitio" className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-x-6 gap-y-8 sm:grid-cols-3 sm:gap-10">
           {menu.map((g) => (
             <div key={g.id}>
               <Link href={g.href} className="titulo inline-flex min-h-11 items-center text-lg hover:underline">

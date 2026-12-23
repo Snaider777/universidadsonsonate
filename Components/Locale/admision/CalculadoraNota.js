@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Plus, X } from "lucide-react";
 import { notaNecesaria } from "@/lib/costos";
+import { enfocar } from "@/lib/foco";
 
 const leer = (t) => {
   const n = Number(t.replace(",", "."));
@@ -36,7 +37,7 @@ export default function CalculadoraNota() {
                 <div className="relative">
                   <input id={`nota-${i}`} inputMode="decimal" value={n} onChange={(e) => cambiar(i, e.target.value)} aria-invalid={mal} aria-describedby={mal ? `error-${i}` : undefined} className="campo dato pr-12 text-lg aria-[invalid=true]:border-[var(--danger)]" />
                   {notas.length > 1 && (
-                    <button type="button" aria-label={`Quitar la nota ${i + 1}`} onClick={() => setNotas((l) => l.filter((_, j) => j !== i))} className="absolute right-0 top-0 inline-flex size-12 items-center justify-center text-muted hover:text-danger">
+                    <button type="button" aria-label={`Quitar la nota ${i + 1}`} onClick={(e) => { setNotas((l) => l.filter((_, j) => j !== i)); enfocar(e, `nota-${Math.max(0, i - 1)}`); }} className="absolute right-0 top-0 inline-flex size-12 items-center justify-center text-muted hover:text-danger">
                       <X aria-hidden="true" className="size-4" />
                     </button>
                   )}

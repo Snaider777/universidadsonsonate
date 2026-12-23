@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, FileText } from "lucide-react";
 import Encabezado from "@/Components/Global/Encabezado";
-import { carreraPorSlug, carreras, carrerasDe, esEducacion, esPosgrado } from "@/data/carreras";
+import { carreraPorSlug, carreras, carrerasDe, casoDe, esEducacion, esPosgrado } from "@/data/carreras";
 import { facultadPorId } from "@/data/facultades";
 import { calcularCiclo } from "@/lib/costos";
 import { paginaCatalogo } from "@/lib/rutas";
@@ -22,7 +22,7 @@ export default async function Carrera({ params }) {
   const datos = [
     [c.anios, "años"],
     [c.ciclos, "ciclos"],
-    [c.asignaturas, "materias"],
+    [c.asignaturas, c.unidad ?? "materias"],
     [c.uv, "unidades valorativas"],
   ];
   return (
@@ -59,8 +59,11 @@ export default async function Carrera({ params }) {
               Son ${costo.lineas[0][1]} de matrícula y 6 cuotas de ${costo.cuota}
               {esPosgrado(c) ? "." : ", más $5 de seguro. Cada materia con laboratorio suma $30."}
             </p>
-            <Link href="/admision/arancelesInstitucionales" className="btn btn-principal mt-6 w-full">
+            <Link href={`/admision/arancelesInstitucionales${casoDe(c)}`} className="btn btn-principal mt-6 w-full">
               Calcular mi caso
+            </Link>
+            <Link href="/admision/instructivoMatricula" className="btn btn-borde mt-3 w-full">
+              Ver cómo matricularme
             </Link>
           </div>
           <dl className="mt-8">
